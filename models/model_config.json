@@ -1,0 +1,21 @@
+{
+    "features": [
+        "HR",
+        "O2Sat",
+        "SBP",
+        "MAP",
+        "DBP",
+        "Resp",
+        "Age",
+        "Gender",
+        "HospAdmTime",
+        "ICULOS",
+        "Unit1",
+        "Unit2",
+        "Unit_Unknown"
+    ],
+    "target": "Future_Sepsis",
+    "prediction_horizon_hours": 6,
+    "selected_model": "Random Forest",
+    "threshold": 0.5
+}

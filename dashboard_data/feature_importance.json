@@ -1,0 +1,54 @@
+[
+    {
+        "Feature": "ICULOS",
+        "Importance": 0.6739180589582765
+    },
+    {
+        "Feature": "HospAdmTime",
+        "Importance": 0.09191752468226301
+    },
+    {
+        "Feature": "Resp",
+        "Importance": 0.06206339689966301
+    },
+    {
+        "Feature": "HR",
+        "Importance": 0.050107730457902185
+    },
+    {
+        "Feature": "Age",
+        "Importance": 0.019933798934218316
+    },
+    {
+        "Feature": "MAP",
+        "Importance": 0.017685550077596344
+    },
+    {
+        "Feature": "SBP",
+        "Importance": 0.01677391809505023
+    },
+    {
+        "Feature": "Unit2",
+        "Importance": 0.016572088791096114
+    },
+    {
+        "Feature": "DBP",
+        "Importance": 0.01575700984637137
+    },
+    {
+        "Feature": "O2Sat",
+        "Importance": 0.01406106970413115
+    },
+    {
+        "Feature": "Gender",
+        "Importance": 0.00923654723869876
+    },
+    {
+        "Feature": "Unit_Unknown",
+        "Importance": 0.007210305409386776
+    },
+    {
+        "Feature": "Unit1",
+        "Importance": 0.004763000905346423
+    }
+]

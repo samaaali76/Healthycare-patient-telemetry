@@ -1,0 +1,20 @@
+[
+    {
+        "Model": "Logistic Regression",
+        "Accuracy": 0.7823,
+        "Precision": 0.0283,
+        "Recall": 0.5797,
+        "F1_Score": 0.0539,
+        "PR_AUC": 0.0441,
+        "ROC_AUC": 0.7355
+    },
+    {
+        "Model": "Random Forest",
+        "Accuracy": 0.8571,
+        "Precision": 0.0399,
+        "Recall": 0.5354,
+        "F1_Score": 0.0743,
+        "PR_AUC": 0.0469,
+        "ROC_AUC": 0.7674
+    }
+]

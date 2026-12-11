@@ -1,0 +1,11 @@
+.git
+.venv
+.vercel
+__pycache__
+*.py[cod]
+*.ipynb
+notebooks
+reports
+data/raw
+hs_err_pid*.log
+spark-warehouse

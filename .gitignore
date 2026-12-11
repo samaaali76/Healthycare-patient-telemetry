@@ -1,3 +1,7 @@
 .venv/
+.vercel/
 __pycache__/
+*.py[cod]
+hs_err_pid*.log
+spark-warehouse/
 .ipynb_checkpoints/
