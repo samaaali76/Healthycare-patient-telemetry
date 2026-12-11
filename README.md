@@ -1,8 +1,10 @@
-# NBDA · Patient Telemetry Analytics
+# NBDA · HealthyCare Patient Telemetry
 
-NBDA is a bilingual research dashboard for the Healthcare Patient Telemetry project. The application separates the Python data/model service from its HTML, CSS, and JavaScript interface.
+NBDA is a bilingual research dashboard for the Healthcare Patient Telemetry project. It explores hourly ICU vital signs and compares machine-learning models for a six-hour early-sepsis prediction horizon.
 
-## Project layout
+The project uses the PhysioNet Computing in Cardiology Challenge 2019 dataset. See the [PhysioNet dataset page](https://physionet.org/content/challenge-2019/1.0.0/) for source and dataset terms. NBDA is an academic demonstration and is not validated for clinical use.
+
+## Project contents
 
 ```text
 backend/
@@ -12,7 +14,12 @@ frontend/
   index.html        Application shell
   styles.css        Responsive visual system and components
   app.js            Navigation, localization, charts, and API calls
-app.py              Local application launcher
+  vercel.json       Vercel static hosting and API proxy settings
+data/processed/     Processed sample used by dashboard charts
+dashboard_data/     Saved project summary and model metrics
+models/             Saved Spark models and model configuration
+notebooks/          Project analysis notebook
+app.py              Local and Docker API launcher
 ```
 
 ## Run locally
@@ -24,33 +31,30 @@ From the `Healthycare-patient-telemetry` project directory:
 ..\.venv\Scripts\python.exe app.py
 ```
 
-Open `http://127.0.0.1:8000`. The API is served from the same origin; its interactive reference is at `/api/docs`.
+Open `http://127.0.0.1:8000`. The API reference is at `/api/docs`.
 
-## Deploy
+## Deployment
 
-The project is prepared for a split deployment: the static interface goes to Vercel, while the FastAPI service and saved PySpark model run in a Docker service. This keeps the Spark Java runtime with the model instead of trying to start a JVM inside a short-lived frontend deployment.
+The interface is deployed as a static site on Vercel. The FastAPI service and saved PySpark model run separately in a Docker service with Java installed.
 
 ### 1. Deploy the API service
 
-Push this project directory to a GitHub repository, then create a Docker Web Service from that repository. Use the included `Dockerfile` and set the service health-check path to `/api/health`. The service needs enough memory for Java and Spark; use an instance with at least 2 GB RAM. After the first deploy, copy the service's public HTTPS URL.
+Push this project directory to a GitHub repository, then create a Docker Web Service from that repository using the included `Dockerfile`. Set its health-check path to `/api/health` and select an instance with at least 2 GB RAM for Java and Spark. Copy the service's public HTTPS URL after deployment.
 
-The Docker image includes only the processed sample, dashboard summaries, and the Random Forest and scaler files used by the API. It does not include the raw dataset or notebook.
+The Docker image includes the processed sample, dashboard summaries, and the Random Forest and scaler files used by the API. It excludes the raw dataset and notebook.
 
 ### 2. Point Vercel to the API
 
-In `frontend/vercel.json`, replace `https://nbda-api.onrender.com` in the `/api/:path*` rewrite with the actual public URL of the API service. The current Render hostname is a placeholder until the service is created.
+In `frontend/vercel.json`, replace `https://nbda-api.onrender.com` in the `/api/:path*` rewrite with the actual public URL of the API service. This Render hostname is a placeholder until the service exists.
 
 ### 3. Deploy the interface
 
-Import the same GitHub repository into Vercel and set the project root directory to `frontend`. The `frontend/vercel.json` file deploys the static site and proxies `/api/*` requests to the API service. No frontend build command or environment variable is required.
+Import the same GitHub repository into Vercel and set the project root directory to `frontend`. The Vercel configuration serves the static interface and proxies `/api/*` requests to the API service. No frontend build command or environment variable is needed.
 
-Once deployed, check `/api/health`, then open the dashboard and submit a hypothetical value in Prediction Demo. Do not enter real patient data; the dashboard is an academic demonstration, not a clinical tool.
+After deployment, check `/api/health` and try Prediction Demo with hypothetical values only. Do not enter real patient data.
 
-## Data and model
+## Project background
 
-- Full-cohort headline statistics are read from `dashboard_data/dataset_overview.json`.
-- Patient-level charts use the processed Parquet sample under `data/processed/cleaned_sample_100`.
-- Model comparison and feature importance are read from the saved dashboard JSON files.
-- The prediction route lazily loads the saved Spark Random Forest and StandardScaler.
+Project work includes data cleaning and PySpark processing, exploratory analysis, model training and evaluation, and an interactive dashboard. The notebook compares Logistic Regression and Random Forest. Dashboard headline metrics, feature importance, and threshold results are based on saved project outputs. The PhysioNet dataset remains subject to its original terms of use.
 
-Threshold results and confusion-matrix counts are historical outputs from the saved notebook run. They are labeled as such in the interface. NBDA is an academic demonstration and is not validated for clinical use.
+The broader project uses Python, Apache Spark/PySpark, Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Jupyter, and Plotly. It was developed as a university Big Data Analytics course project.
