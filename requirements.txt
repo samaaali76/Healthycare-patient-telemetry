@@ -1,26 +1,6 @@
-# Big Data Processing
-pyspark>=4.0,<5
-
-# Jupyter Environment
-jupyter>=1.1,<2
-jupyterlab>=4,<5
-notebook>=7,<8
-ipykernel>=6,<8
-
-# Data Analysis
-numpy>=1.26,<2.5
-pandas>=2.2,<3.2
-scipy>=1.13,<1.19
-pyarrow>=14,<27
-
-# Data Visualization
-matplotlib>=3.8,<3.12
-seaborn>=0.13,<0.14
-plotly>=5,<8
-
-# Machine Learning
-scikit-learn>=1.4,<1.11
-
-# Web API
+# Lean runtime dependencies for local web use and Vercel Functions.
 fastapi>=0.115,<1
 uvicorn[standard]>=0.30,<1
+numpy>=1.26,<2.5
+pandas>=2.2,<3.2
+pyarrow>=14,<27

@@ -1,0 +1,13 @@
+-r requirements.txt
+
+# Notebook, Spark processing, and model-training dependencies.
+pyspark>=4.0,<5
+jupyter>=1.1,<2
+jupyterlab>=4,<5
+notebook>=7,<8
+ipykernel>=6,<8
+scipy>=1.13,<1.19
+matplotlib>=3.8,<3.12
+seaborn>=0.13,<0.14
+plotly>=5,<8
+scikit-learn>=1.4,<1.11

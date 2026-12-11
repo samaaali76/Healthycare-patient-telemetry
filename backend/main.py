@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-from functools import lru_cache
 from pathlib import Path
-import os
-import sys
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
@@ -11,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from backend import data_service as data
+from backend.portable_model import predict_probability
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,42 +73,12 @@ class PredictionInput(BaseModel):
     threshold: float = Field(default=.5, ge=.05, le=.95)
 
 
-@lru_cache(maxsize=1)
-def spark_assets():
-    from pyspark.ml.classification import RandomForestClassificationModel
-    from pyspark.ml.feature import StandardScalerModel, VectorAssembler
-    from pyspark.sql import SparkSession
-
-    os.environ["PYSPARK_PYTHON"] = sys.executable
-    os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
-    os.environ["SPARK_LOCAL_IP"] = "127.0.0.1"
-    spark = (SparkSession.builder.master("local[1]").appName("NBDA-API")
-             .config("spark.ui.enabled", "false")
-             .config("spark.driver.memory", "768m")
-             .config("spark.executor.memory", "768m")
-             .config("spark.sql.shuffle.partitions", "2")
-             .config("spark.driver.host", "127.0.0.1")
-             .config("spark.driver.bindAddress", "127.0.0.1")
-             .config("spark.python.worker.reuse", "true")
-             .config("spark.pyspark.python", sys.executable)
-             .config("spark.pyspark.driver.python", sys.executable)
-             .getOrCreate())
-    spark.sparkContext.setLogLevel("ERROR")
-    model = RandomForestClassificationModel.load(str(data.MODELS_DIR / "random_forest"))
-    scaler = StandardScalerModel.load(str(data.MODELS_DIR / "standard_scaler"))
-    assembler = VectorAssembler(inputCols=data.model_config().get("features", []), outputCol="features")
-    return spark, model, scaler, assembler
-
-
 @app.post("/api/predict")
 def predict(payload: PredictionInput):
     values = payload.model_dump()
     threshold_value = values.pop("threshold")
     try:
-        spark, model, scaler, assembler = spark_assets()
-        row = spark.createDataFrame([values])
-        scaled = scaler.transform(assembler.transform(row))
-        probability = float(model.transform(scaled).select("probability").first()[0][1])
+        probability = predict_probability(values)
         return {
             "probability": probability,
             "threshold": threshold_value,

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "maxDuration": 60,
+      "includeFiles": [
+        "frontend/**",
+        "dashboard_data/**",
+        "data/processed/cleaned_sample_100/*.parquet",
+        "models/model_config.json",
+        "models/random_forest_portable.json"
+      ],
+      "excludeFiles": "{notebooks/**,reports/**,data/raw/**,models/random_forest/**,models/standard_scaler/**,models/logistic_regression/**}"
+    }
+  }
+}

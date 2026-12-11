@@ -14,42 +14,38 @@ frontend/
   index.html        Application shell
   styles.css        Responsive visual system and components
   app.js            Navigation, localization, charts, and API calls
-  vercel.json       Vercel static hosting and API proxy settings
 data/processed/     Processed sample used by dashboard charts
 dashboard_data/     Saved project summary and model metrics
-models/             Saved Spark models and model configuration
+models/             Saved Spark models, portable model, and configuration
+scripts/            Export tools for creating the portable scorer
 notebooks/          Project analysis notebook
-app.py              Local and Docker API launcher
+app.py              FastAPI entrypoint and local launcher
 ```
 
 ## Run locally
 
-From the `Healthycare-patient-telemetry` project directory:
+From the `Healthycare-patient-telemetry` project directory, install the notebook and modeling tools with:
 
 ```powershell
-..\.venv\Scripts\python.exe -m pip install -r requirements.txt
+..\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ..\.venv\Scripts\python.exe app.py
 ```
 
-Open `http://127.0.0.1:8000`. The API reference is at `/api/docs`.
+Open `http://127.0.0.1:8000`. The API reference is at `/api/docs`. `requirements.txt` contains only web runtime dependencies; `requirements-dev.txt` adds PySpark and notebook tools.
 
 ## Deployment
 
-The interface is deployed as a static site on Vercel. The FastAPI service and saved PySpark model run separately in a Docker service with Java installed.
+The complete app is deployed to Vercel as one FastAPI project. Its Python function serves the interface and dashboard APIs. Prediction uses a compact JSON export of the saved Spark Random Forest, so the deployed app does not start Java or PySpark.
 
-### 1. Deploy the API service
+### Deploy on Vercel
 
-Push this project directory to a GitHub repository, then create a Docker Web Service from that repository using the included `Dockerfile`. Set its health-check path to `/api/health` and select an instance with at least 2 GB RAM for Java and Spark. Copy the service's public HTTPS URL after deployment.
+1. Push the repository to GitHub.
+2. In Vercel, choose **Add New → Project** and import `Healthycare-patient-telemetry`.
+3. Keep the project root at `.` (repository root), then deploy. Vercel detects `app.py` as the FastAPI entrypoint and reads runtime packages from `requirements.txt`.
 
-The Docker image includes the processed sample, dashboard summaries, and the Random Forest and scaler files used by the API. It excludes the raw dataset and notebook.
+The Python version is set to 3.12 in `.python-version`. `vercel.json` includes the dashboard sample, saved summaries, and exported model while excluding the notebook, raw data, and original Spark model folders.
 
-### 2. Point Vercel to the API
-
-In `frontend/vercel.json`, replace `https://nbda-api.onrender.com` in the `/api/:path*` rewrite with the actual public URL of the API service. This Render hostname is a placeholder until the service exists.
-
-### 3. Deploy the interface
-
-Import the same GitHub repository into Vercel and set the project root directory to `frontend`. The Vercel configuration serves the static interface and proxies `/api/*` requests to the API service. No frontend build command or environment variable is needed.
+When the source Spark model changes, install development requirements and run `python scripts/export_portable_model.py` to refresh `models/random_forest_portable.json` before pushing. The exported scorer was compared with Spark on 20 hypothetical inputs; the maximum probability difference was below `2.3e-16`.
 
 After deployment, check `/api/health` and try Prediction Demo with hypothetical values only. Do not enter real patient data.
 
@@ -57,4 +53,4 @@ After deployment, check `/api/health` and try Prediction Demo with hypothetical 
 
 Project work includes data cleaning and PySpark processing, exploratory analysis, model training and evaluation, and an interactive dashboard. The notebook compares Logistic Regression and Random Forest. Dashboard headline metrics, feature importance, and threshold results are based on saved project outputs. The PhysioNet dataset remains subject to its original terms of use.
 
-The broader project uses Python, Apache Spark/PySpark, Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Jupyter, and Plotly. It was developed as a university Big Data Analytics course project.
+The broader project uses Python, Apache Spark/PySpark, Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Jupyter, and Plotly. The notebook compares Logistic Regression and Random Forest. The API scorer implements the saved Spark Random Forest and StandardScaler. The project was developed as a university Big Data Analytics course project.
