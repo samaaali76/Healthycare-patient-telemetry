@@ -1,3 +1,5 @@
+(() => {
+
 const NAV = ["overview", "explore", "vitals", "models", "about"];
 const ICONS = {
   overview: '<svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>',
@@ -239,3 +241,4 @@ $("#theme-toggle").addEventListener("click",()=>{state.theme=state.theme==="dark
 $("#navigation").addEventListener("click",event=>{const link=event.target.closest("a[data-page]");if(link){event.preventDefault();state.page=link.dataset.page;const update=()=>render();if(document.startViewTransition&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.startViewTransition(update).finished.catch(()=>{});}else{update().catch(showError)}window.scrollTo({top:0,behavior:"smooth"})}});
 setDocumentLanguage();
 render().catch(showError);
+})();
