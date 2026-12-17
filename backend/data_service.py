@@ -121,19 +121,40 @@ def vitals_payload(patient_id: str | None = None, feature: str = "HR"):
     if feature not in VITALS:
         feature = "HR"
     frame = records()
+    patient_frame = frame.iloc[0:0]
+    label_ranges = []
+    label_start = None
     if patient_id:
-        frame = frame[frame["Patient_ID"].eq(patient_id)].sort_values("ICULOS")
-        trend = frame[["ICULOS", feature, "SepsisLabel"]].dropna(subset=[feature])
+        patient_frame = frame[frame["Patient_ID"].eq(patient_id)].sort_values("ICULOS")
+        trend = patient_frame[["ICULOS", feature, "SepsisLabel"]]
+        positive_hours = sorted(
+            patient_frame.loc[patient_frame["SepsisLabel"].eq(1), "ICULOS"]
+            .dropna().astype(float).unique().tolist()
+        )
+        if positive_hours:
+            label_start = positive_hours[0]
+            start = end = positive_hours[0]
+            for hour in positive_hours[1:]:
+                if hour <= end + 1:
+                    end = hour
+                else:
+                    label_ranges.append([start, end])
+                    start = end = hour
+            label_ranges.append([start, end])
     else:
         trend = pd.DataFrame()
-    available_patients = sorted(
-        records().loc[records()[feature].notna(), "Patient_ID"].dropna().unique().tolist()
+    available = records().loc[records()[feature].notna(), "Patient_ID"].dropna().unique().tolist()
+    sepsis_patients = set(
+        records().loc[records()["SepsisLabel"].eq(1), "Patient_ID"].dropna().unique().tolist()
     )
+    available_patients = sorted(available, key=lambda value: (value not in sepsis_patients, value))
     grouped = records().groupby("Sepsis status")[list(VITALS)].mean(numeric_only=True).round(2)
     return {
         "patients": available_patients,
         "feature": feature,
         "metadata": VITALS[feature],
+        "sepsis_label_start_hour": label_start,
+        "sepsis_label_ranges": label_ranges,
         "mean": round(float(records()[feature].mean()), 2),
         "median": round(float(records()[feature].median()), 2),
         "missing_percent": round(float(records()[feature].isna().mean() * 100), 2),
