@@ -1,0 +1,69 @@
+.brand-mark{width:74px;height:52px;flex:0 0 74px;display:grid;place-items:center;overflow:visible;border:0;background:transparent;box-shadow:none;transform:none;filter:drop-shadow(0 3px 4px #263b6b24)}
+.brand-mark:before,.brand-mark:after{display:none;content:none}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.brand:hover .brand-mark{transform:translateY(-2px);filter:drop-shadow(0 5px 7px #263b6b40)}
+.welcome.home-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:clamp(26px,5vw,72px);padding:clamp(24px,3vw,48px) clamp(12px,2vw,32px);overflow:visible;background:transparent;border:0;box-shadow:none}
+.welcome.home-hero:after{display:none}
+.home-hero .welcome-copy{position:relative;inset:auto;top:auto;transform:none;width:100%;max-width:none;padding:0}
+.home-hero .welcome-copy h1{font-size:clamp(32px,3.1vw,50px);line-height:1.12;letter-spacing:-.04em;text-wrap:balance;max-width:620px;margin:16px 0 12px}
+.home-hero .welcome-copy p{font-size:clamp(15px,1.2vw,18px);line-height:1.65;max-width:490px}
+.home-hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;padding:0;letter-spacing:.09em}
+.home-hero .eyebrow:before{content:"";width:22px;height:2px;border-radius:2px;background:var(--teal)}
+.home-hero .welcome-actions{display:flex;flex-wrap:wrap;margin-top:24px;gap:10px}
+.home-hero .hero-action{min-height:44px;padding-inline:17px;transition:transform .2s,box-shadow .2s}
+.home-hero .hero-action:hover{transform:translateY(-2px);box-shadow:0 6px 15px #273c6824}
+.home-hero .welcome-meta{position:static;inset:auto;margin-top:16px}
+.hero-signal{min-width:0;margin:0;padding:0;direction:ltr;color:var(--muted)}
+.signal-heading,.hero-signal figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.signal-heading{justify-content:flex-start;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.signal-heading small{margin-inline-start:auto;font-size:10px;letter-spacing:.12em;color:var(--teal)}
+.signal-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 14%,transparent)}
+.signal-plot{display:block;width:100%;height:clamp(125px,13vw,205px);overflow:hidden;color:var(--teal);border-block:1px solid var(--line)}
+.signal-baseline{stroke:var(--teal);stroke-width:1;stroke-dasharray:3 5;opacity:.24;fill:none}
+.signal-wave{stroke:url(#hero-line);stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;fill:none;vector-effect:non-scaling-stroke;stroke-dasharray:1100;animation:signalDraw 2.2s ease-out both}
+.hero-signal figcaption{margin-top:10px;font-size:11px;color:var(--muted)}
+@keyframes signalDraw{from{stroke-dashoffset:1100}to{stroke-dashoffset:0}}
+@media(max-width:700px){.brand-mark{width:56px;height:42px;flex-basis:56px}.welcome.home-hero{grid-template-columns:1fr;gap:24px;padding:18px 8px}.home-hero .welcome-copy h1{font-size:clamp(30px,8vw,40px)}.home-hero .welcome-actions{margin-top:18px}.home-hero .hero-action{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.brand-mark,.home-hero .hero-action{transition:none}.home-hero .hero-action:hover{transform:none}.signal-wave{animation:none}}
+
+.home-hero .home-medical-art{display:grid;place-items:center;min-width:0;margin:0;padding:8px;background:none;border:0;box-shadow:none;overflow:visible}
+.home-medical-art-inner{position:relative;width:min(100%,480px);animation:medicalFloat 6s ease-in-out infinite}
+.home-medical-art-inner img{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 12px 12px #203a7129)}
+.home-ecg-glint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.home-ecg-glint path{fill:none;stroke:#b5faff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22 850;filter:drop-shadow(0 0 5px #42dafa);animation:medicalGlint 4s linear infinite}
+@keyframes medicalFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes medicalGlint{from{stroke-dashoffset:872}to{stroke-dashoffset:0}}
+@media(max-width:700px){.home-hero .home-medical-art{padding:0}.home-medical-art-inner{width:min(82%,340px)}}
+@media(prefers-reduced-motion:reduce){.home-medical-art-inner,.home-ecg-glint path{animation:none}.home-ecg-glint{display:none}}
+
+
+.welcome.exploration-hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(16px,2.5vw,42px);min-height:0;padding:clamp(18px,2.5vw,38px)}
+.exploration-hero .welcome-copy{position:relative;inset:auto;transform:none;width:auto;max-width:660px;z-index:1}
+.exploration-hero .welcome-copy h1{font-size:clamp(30px,3.2vw,50px);line-height:1.12;margin:14px 0 10px}
+.exploration-hero .welcome-copy p{max-width:540px;margin:0;line-height:1.65}
+.exploration-art{width:100%;justify-self:center;position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;margin:0;padding:0;background:none;border:0;box-shadow:none;min-width:0}
+.exploration-art img{display:block;width:min(100%,360px);height:auto;object-fit:contain;filter:drop-shadow(0 10px 12px #203a7124);animation:explorationFloat 6s ease-in-out infinite}
+@keyframes explorationFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:700px){.welcome.exploration-hero{grid-template-columns:1fr;gap:10px}.exploration-art img{width:min(70%,240px)}}
+@media(prefers-reduced-motion:reduce){.exploration-art img{animation:none}}
+
+.exploration-art img{width:min(100%,700px);max-width:100%;height:auto;transform:perspective(900px) rotateX(var(--glass-tilt-x,0deg)) rotateY(var(--glass-tilt-y,0deg));transition:transform .35s ease;animation:glassFloat 6s ease-in-out infinite;will-change:transform}
+@keyframes glassFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(max-width:700px){.exploration-art img{width:min(92%,480px)}}
+@media(prefers-reduced-motion:reduce){.exploration-art img{animation:none;transform:none;transition:none;will-change:auto}}
+
+.home-hero .home-medical-art{gap:14px}
+.home-medical-art-inner{animation:medicalFloat 6s ease-in-out infinite;transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .35s ease;will-change:transform}
+.home-art-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(100%,480px)}
+.home-art-metrics:empty{display:none}
+.home-art-metric{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow);display:grid;gap:4px}
+.home-art-metric span{font-size:10px;color:var(--muted)}
+.home-art-metric strong{font-size:clamp(12px,1.1vw,16px);line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+.home-art-metric:last-child strong{color:var(--teal)}
+@keyframes medicalFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(max-width:700px){.home-art-metrics{max-width:350px}.home-art-metric{padding:8px}}
+@media(prefers-reduced-motion:reduce){.home-medical-art-inner{animation:none;transform:none;transition:none;will-change:auto}}
+
+.welcome.exploration-hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(16px,2.5vw,38px)}
+.exploration-art img{width:min(100%,300px)}
+@media(max-width:700px){.welcome.exploration-hero{grid-template-columns:1fr}.exploration-art img{width:min(78%,275px)}}

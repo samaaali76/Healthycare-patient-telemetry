@@ -8,6 +8,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from backend import data_service as data
+from backend import icu_simulation
+from backend import pipeline_replay
+from backend import alert_evaluation
 from backend.portable_model import predict_probability
 
 
@@ -25,6 +28,21 @@ def home():
 @app.get("/api/health")
 def health():
     return {"status": "ok", "sample_ready": not data.records().empty}
+
+
+@app.get("/api/pipeline/replay")
+def pipeline_batch(offset: int = Query(0, ge=0), batch_size: int = Query(100, ge=1, le=1000)):
+    return pipeline_replay.replay_batch(offset, batch_size)
+
+
+@app.get("/api/alert-evaluation")
+def alert_comparison(threshold: float = Query(.5, ge=.05, le=.95),
+                     dedup_hours: int = Query(6, ge=0, le=24),
+                     persistence: int = Query(2, ge=1, le=6)):
+    try:
+        return alert_evaluation.compare(threshold, dedup_hours, persistence)
+    except (OSError, ValueError, KeyError, ZeroDivisionError) as exc:
+        raise HTTPException(status_code=503, detail="Saved model or sample unavailable") from exc
 
 
 @app.get("/api/overview")
@@ -49,6 +67,11 @@ def vitals(patient_id: str | None = None, feature: str = "HR"):
 @app.get("/api/models")
 def models():
     return data.models_payload()
+
+
+@app.post("/api/icu/snapshot")
+def icu_snapshot(payload: icu_simulation.SnapshotRequest):
+    return icu_simulation.snapshot(payload)
 
 
 @app.get("/api/threshold")

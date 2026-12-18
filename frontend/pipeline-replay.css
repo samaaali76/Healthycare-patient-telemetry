@@ -1,0 +1,15 @@
+.pipeline-page{display:grid;gap:16px;color:var(--ink);padding:4px 0 22px}
+.pipeline-hero,.pipeline-controls,.pipeline-progress,.pipeline-flow,.pipeline-chart,.pipeline-metrics article{border:1px solid var(--line,#d1def0);border-radius:16px;background:var(--panel,#fff);box-shadow:0 5px 18px #1b39700a}
+.pipeline-hero{padding:26px;background:linear-gradient(115deg,var(--panel,#fff),color-mix(in srgb,var(--panel,#fff) 86%,#6dcfdf))}
+.pipeline-tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#0c998b18;color:#078475;font-size:11px;font-weight:750}
+.pipeline-hero h1{margin:12px 0 5px;font-size:clamp(26px,4vw,40px)}.pipeline-hero p,.pipeline-note{color:var(--muted,#62748a);margin:0;line-height:1.55}
+.pipeline-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px}
+.pipeline-controls button,.pipeline-controls select{font:inherit;border:1px solid #b7cbed;border-radius:9px;padding:8px 12px;background:var(--panel,#fff);color:var(--ink,#183151)}
+.pipeline-controls button{cursor:pointer;font-weight:700}.pipeline-controls .pipeline-primary{background:#4169df;color:white;border-color:#4169df}
+.pipeline-controls label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:650}
+.pipeline-progress,.pipeline-flow,.pipeline-chart{padding:17px;margin-bottom:14px}.pipeline-progress>div,.pipeline-flow>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pipeline-progress span{font-size:12px;color:var(--muted,#62748a)}
+.pipeline-progress progress{width:100%;height:12px;margin-top:10px;accent-color:#168f93}
+.pipeline-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}
+.pipeline-metrics article{padding:15px;min-height:80px}.pipeline-metrics small,.pipeline-metrics strong{display:block}.pipeline-metrics small{color:var(--muted,#62748a);font-size:11px}.pipeline-metrics strong{font-size:22px;margin-top:6px;font-variant-numeric:tabular-nums}
+.pipeline-flow h2,.pipeline-chart h2{font-size:16px;margin:0 0 12px}.pipeline-flow span{padding:8px 12px;border-radius:9px;background:#567ae714;font-size:12px}.pipeline-flow b{color:#4169df;margin-inline-end:5px}
+.pipeline-chart svg{width:100%;height:110px;overflow:visible}.pipeline-chart polyline{fill:none;stroke:#168f93;stroke-width:2;vector-effect:non-scaling-stroke}.pipeline-chart p,.pipeline-note{font-size:12px}

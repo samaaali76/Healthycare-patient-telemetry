@@ -1,0 +1,10 @@
+.workflow-panel{margin-top:16px;padding:20px;border:1px solid var(--line,#d1def0);border-radius:16px;background:var(--panel,#fff);color:var(--ink)}
+.workflow-panel h2{font-size:19px;margin:0 0 5px}.workflow-panel p{font-size:13px;color:var(--muted,#62748a);margin:0;line-height:1.5}
+.workflow-controls,.workflow-queue article{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.workflow-panel button{font:inherit;font-size:12px;font-weight:700;border:1px solid #b7cbed;border-radius:9px;padding:8px 12px;background:#edf4ff;color:#284e98;cursor:pointer}
+.workflow-panel button:disabled{opacity:.55;cursor:default}.workflow-phase{font-size:12px;font-weight:700;color:#168c87}
+.workflow-queue article{justify-content:space-between;padding:12px;border:1px solid var(--line,#d1def0);border-radius:10px}
+.workflow-queue small,.workflow-timeline small{display:block;color:var(--muted,#62748a);font-size:11px;margin-top:3px}
+.workflow-timeline{max-height:330px;overflow:auto;margin-top:12px}.workflow-timeline article{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line,#d1def0);font-size:13px}
+.workflow-timeline i{width:9px;height:9px;margin-top:4px;border-radius:50%;background:#168f93;flex:none}
+html[data-theme="dark"] .workflow-panel button{background:#2b3657;color:#dce8ff;border-color:#4c5d81}

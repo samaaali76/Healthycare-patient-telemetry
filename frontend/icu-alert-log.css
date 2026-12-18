@@ -1,0 +1,13 @@
+.icu-log-open,.icu-log-ack,.icu-log-dialog header button{border:1px solid #bdcfee;border-radius:8px;padding:7px 10px;background:#edf4ff;color:#284e98;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.icu-log-open{width:100%;margin:10px 0}
+.icu-alert .icu-log-state{display:block;margin-top:5px;font-size:10px;font-weight:700;color:var(--icu-muted)}
+.icu-alert .icu-log-ack{margin-top:7px}
+.icu-alert.log-attention>i{background:#c84459;box-shadow:0 0 0 3px #c8445920}
+.icu-alert.log-watch>i{background:#bd7a14;box-shadow:0 0 0 3px #bd7a1420}
+.icu-log-dialog{width:min(620px,calc(100% - 28px));max-height:80vh;overflow:auto;border:1px solid #cbd9ee;border-radius:18px;padding:22px;background:#fff;color:#142d4e;box-shadow:0 20px 70px #142d4e40}
+.icu-log-dialog::backdrop{background:#10213b80}
+.icu-log-dialog header{display:flex;align-items:start;justify-content:space-between;gap:14px;border-bottom:1px solid #dce5ef;padding-bottom:12px}
+.icu-log-dialog h2{margin:0;font-size:22px}.icu-log-dialog header p{font-size:12px;color:#62748a;margin:6px 0 0}
+.icu-log-dialog .icu-alert{padding:13px 2px}.icu-log-dialog .icu-alert small{display:block;font-size:11px;margin-top:3px}
+html[data-theme="dark"] .icu-log-dialog{background:#202a48;color:#e4eaff;border-color:#3b4969}
+html[data-theme="dark"] .icu-log-open,html[data-theme="dark"] .icu-log-ack,html[data-theme="dark"] .icu-log-dialog header button{background:#2b3657;color:#dce8ff;border-color:#4c5d81}

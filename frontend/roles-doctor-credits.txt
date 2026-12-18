@@ -1,0 +1,5 @@
+Clinical character models
+Cartoon Doctor Character — https://mint.gg/free-3d-models/cartoon-doctor-character
+Female Doctor Character — https://mint.gg/free-3d-models/female-doctor-character
+Both published under CC0 1.0 Universal by Mint.
+Three.js 0.180.0 is included under the MIT license. See three-local/LICENSE.

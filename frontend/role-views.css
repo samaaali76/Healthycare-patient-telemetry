@@ -1,0 +1,144 @@
+.roles-page{
+  --rp-ink:#20355e;--rp-muted:#52688c;--rp-line:#bdcef0;--rp-surface:#f6f8ff;
+  display:grid;gap:18px;color:var(--rp-ink);padding-bottom:22px;
+}
+.roles-page .roles-hero{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  align-items:center;overflow:hidden;position:relative;isolation:isolate;
+  min-height:clamp(280px,29vw,420px);padding:clamp(22px,3vw,44px);
+  border:1px solid #456ba5;border-radius:24px;
+  background:radial-gradient(ellipse at 82% 35%,#305d94 0%,transparent 52%),
+    linear-gradient(115deg,#122747 0%,#1c3866 55%,#33365f 100%);
+  box-shadow:0 14px 30px #344e8b26;color:#eef5ff;
+}
+.roles-hero-copy,.roles-hero-art{position:relative;min-width:0}
+.roles-hero-copy{z-index:1}
+.roles-tag{
+  display:inline-block;font-size:11px;font-weight:650;color:#c2ddfa;
+  border:1px solid #83b4e85e;background:#83b4e819;border-radius:999px;padding:7px 11px;
+}
+.roles-hero h1{
+  color:#fff;font-size:clamp(30px,4.2vw,60px);letter-spacing:-.045em;
+  line-height:1.08;margin:16px 0 10px;
+}
+.roles-hero p,.roles-panel p{margin:0;line-height:1.6}
+.roles-hero p{color:#c8d9f2;font-size:clamp(14px,1.4vw,19px);max-width:36em}
+.roles-hero-art{display:grid;place-items:center;align-self:stretch;overflow:hidden}
+.roles-hero-art img{width:100%;height:auto;max-height:410px;object-fit:contain;display:block}
+.roles-tabs,.roles-links{display:flex;gap:9px;flex-wrap:wrap}
+.roles-tabs{margin-top:22px}
+.roles-tabs button,.roles-links a,.roles-panel button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font:inherit;font-weight:650;border:1px solid var(--rp-line);border-radius:11px;
+  padding:10px 13px;color:var(--rp-ink);background:var(--rp-surface);
+  cursor:pointer;text-decoration:none;transition:background .18s,border-color .18s,box-shadow .18s;
+}
+.roles-tabs button{background:#dbe9ffed;border-color:#a8c6f5;color:#243c6a;font-size:13px}
+.roles-tabs svg,.roles-emblem svg{
+  width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+.roles-tabs button[aria-pressed="true"]{
+  background:linear-gradient(120deg,#3769dd,#7355d3);border-color:#9bbcff;color:#fff;
+  box-shadow:0 0 0 2px #79baff40,0 4px 14px #0c1f5f4d;
+}
+.roles-page button:focus-visible,.roles-page a:focus-visible{outline:3px solid #62bdf9;outline-offset:3px}
+.roles-panel{
+  padding:clamp(18px,2.5vw,32px);border:1px solid var(--rp-line);border-radius:20px;
+  background:linear-gradient(130deg,var(--rp-surface),#e3ebff);
+  box-shadow:0 8px 24px #405f9c19;
+}
+.roles-panel-heading{display:flex;align-items:center;gap:15px}
+.roles-emblem{
+  width:54px;height:54px;display:grid;place-items:center;flex:none;border-radius:16px;
+  color:#4265cb;background:linear-gradient(140deg,#e0e9ff,#cecffa);border:1px solid #b4c7f0;
+}
+.roles-emblem svg{width:28px;height:28px}
+.roles-panel h2{margin:0 0 3px;font-size:clamp(23px,2.5vw,34px);color:var(--rp-ink)}
+.roles-panel p,.roles-metrics small{color:var(--rp-muted)}
+.roles-context{display:inline-block;margin-top:18px;font-size:12px;font-weight:700;color:#4964b1}
+.roles-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 16px}
+.roles-metrics article{
+  padding:16px;border:1px solid var(--rp-line);border-radius:13px;
+  background:var(--rp-surface);box-shadow:0 3px 9px #5069a012;min-width:0;
+}
+.roles-metrics small,.roles-metrics strong{display:block}
+.roles-metrics strong{font-size:clamp(21px,2.4vw,30px);margin-top:5px;overflow-wrap:anywhere}
+.roles-page .workflow-panel{border-color:var(--rp-line);background:var(--rp-surface);border-radius:18px}
+.roles-page .workflow-panel h2{color:var(--rp-ink)}
+.roles-page .workflow-panel button{color:var(--rp-ink);background:var(--rp-surface);border-color:var(--rp-line)}
+html[data-theme="dark"] .roles-page{
+  --rp-ink:#e4ebff;--rp-muted:#b0bfdb;--rp-line:#475d86;--rp-surface:#263555;
+}
+html[data-theme="dark"] .roles-panel{background:linear-gradient(130deg,#243553,#303558)}
+html[data-theme="dark"] .roles-context{color:#a9baff}
+@media(max-width:800px){
+  .roles-page .roles-hero{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);padding:22px}
+  .roles-tabs{gap:6px}.roles-tabs button{padding:8px 10px}
+}
+@media(max-width:620px){
+  .roles-page .roles-hero{grid-template-columns:1fr;gap:8px}
+  .roles-hero-art{max-height:230px}.roles-hero-art img{max-height:230px;width:auto;max-width:100%}
+  .roles-metrics{grid-template-columns:1fr}
+  .roles-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.roles-page button,.roles-page a{transition:none}}
+
+.roles-hero-art{position:relative;overflow:hidden;border-radius:18px;min-height:260px}
+.roles-hero-art img{
+  width:100%;height:100%;max-height:410px;object-fit:cover;object-position:65% center;
+  border-radius:18px;filter:saturate(.92) contrast(1.04);
+}
+.roles-art-credit{
+  position:absolute;right:9px;bottom:8px;padding:4px 8px;border-radius:6px;
+  background:#122747c9;color:#e2eeff;font-size:10px;text-decoration:none;
+}
+.roles-art-credit:hover{text-decoration:underline}
+@media(max-width:620px){
+  .roles-hero-art{min-height:0;max-height:240px}
+  .roles-hero-art img{width:100%;height:240px;max-height:240px;object-fit:cover}
+}
+
+/* Interactive doctor scene */
+.roles-doctor-stage{height:clamp(290px,29vw,410px);min-height:0}
+.roles-doctor-stage .roles-doctor-scene{display:none;position:absolute;inset:0;align-items:center}
+.roles-doctor-stage.doctor-model-ready .roles-doctor-scene{display:flex}
+.roles-doctor-stage.doctor-model-ready img,
+.roles-doctor-stage.doctor-model-ready .roles-fallback-credit{display:none}
+.roles-doctor-scene canvas{
+  position:relative;z-index:2;width:51%;height:100%;display:block;
+  cursor:grab;touch-action:pan-y;outline-offset:-3px;
+}
+.roles-doctor-scene canvas:active{cursor:grabbing}
+.roles-holo-screen{
+  width:49%;height:auto;transform:perspective(650px) rotateY(-10deg);
+  filter:drop-shadow(0 0 10px #63c9ff55);pointer-events:none;
+}
+@media(max-width:620px){
+  .roles-doctor-stage{height:260px;max-height:none}
+}
+
+.roles-doctor-stage .roles-doctor-scene canvas{width:100%;height:100%}
+.roles-doctor-stage .roles-holo-screen{display:none}
+.roles-doctor-stage img{object-fit:contain;object-position:center}
+
+/* Clinical illustration shown at its original proportions */
+.roles-hero .roles-doctor-stage{
+  align-self:center;height:auto;min-height:0;max-height:none;
+  aspect-ratio:1120 / 611;display:block;border-radius:18px;
+  background:#a8cbe5;overflow:hidden;
+}
+.roles-hero .roles-doctor-stage img,
+.roles-hero .roles-doctor-stage.doctor-model-ready img{
+  display:block;width:100%;height:100%;max-height:none;
+  object-fit:contain;filter:none;border-radius:0;
+}
+.roles-hero .roles-doctor-stage .roles-doctor-scene,
+.roles-hero .roles-doctor-stage.doctor-model-ready .roles-doctor-scene{display:none}
+.roles-hero .roles-doctor-stage.show-doctor-model.doctor-model-ready .roles-doctor-scene{display:flex}
+.roles-hero .roles-doctor-stage.show-doctor-model.doctor-model-ready img{display:none}
+.roles-model-toggle{
+  position:absolute;right:9px;bottom:9px;z-index:3;
+  border:1px solid #93b5ec;border-radius:8px;padding:6px 10px;
+  background:#142e55e8;color:#eff6ff;font:inherit;font-size:11px;font-weight:650;cursor:pointer;
+}

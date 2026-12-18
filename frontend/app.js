@@ -1,6 +1,6 @@
 (() => {
 
-const NAV = ["overview", "explore", "vitals", "models", "icu", "about"];
+const NAV = ["overview", "explore", "vitals", "models", "icu", "pipeline", "roles", "about"];
 const ICONS = {
   overview: '<svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>',
   explore: '<svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11h5M10.5 8.5v5"/></svg>',
@@ -9,6 +9,8 @@ const ICONS = {
   about: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>',
   icu: '<svg viewBox="0 0 24 24"><path d="M3 19V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12M3 15h18M6 9h3v3H6zm9 0h3v3h-3zM7 19v2m10-2v2"/></svg>'
 };
+ICONS.pipeline = '<svg viewBox="0 0 24 24"><rect x="2" y="8" width="5" height="8" rx="1"/><rect x="17" y="8" width="5" height="8" rx="1"/><path d="M7 12h10m-4-4 4 4-4 4"/></svg>';
+ICONS.roles = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1"/></svg>';
 const IMAGES = {
   hero: "https://images.unsplash.com/photo-1688565631550-ff8aa569f71a?auto=format&fit=crop&w=1500&q=85",
   telemetry: "https://images.unsplash.com/photo-1770836037412-0dbb782e11e8?auto=format&fit=crop&w=1400&q=85",
@@ -19,7 +21,7 @@ const IMAGES = {
 };
 const I18N = {
   en: {
-    nav: { overview: "Home", explore: "Data Exploration", vitals: "Vital Signs", models: "Models", icu: "Live ICU", about: "About" },
+    nav: { roles: "User Roles", pipeline: "Data Pipeline", overview: "Home", explore: "Data Exploration", vitals: "Vital Signs", models: "Models", icu: "Live ICU", about: "About" },
     cohort: "PhysioNet 2019 · Research cohort", language: "Language", loading: "Loading telemetry insights…", academic: "Academic project · Not for clinical diagnosis",
     heroTitle: "Healthcare Intelligence Dashboard", heroSubtitle: "Monitor patient telemetry and explore early sepsis prediction insights.",
     sample: "100-patient processed sample", fullCohort: "Full cohort · saved project summary", patients: "Total Patients", records: "Hourly Records", sepsisRecords: "Sepsis Records", sepsisPatients: "Sepsis Patients", researchDataset: "PhysioNet 2019 dataset",
@@ -37,7 +39,7 @@ const I18N = {
     apiError: "Could not load project data. Start the app from the project folder using python app.py.", emptyTrend: "No rows for this patient and feature.", noSample: "Processed sample was not found. Run the notebook preprocessing step first.", noImportance: "Feature-importance data is missing.",
   },
   ar: {
-    nav: { overview: "الرئيسية", explore: "استكشاف البيانات", vitals: "العلامات الحيوية", models: "النماذج", icu: "محاكاة العناية المركزة", about: "عن NBDA" },
+    nav: { roles: "أدوار المستخدمين", pipeline: "خط البيانات", overview: "الرئيسية", explore: "استكشاف البيانات", vitals: "العلامات الحيوية", models: "النماذج", icu: "محاكاة العناية المركزة", about: "عن NBDA" },
     cohort: "PhysioNet 2019 · مجموعة بحثية", language: "اللغة", loading: "جارٍ تحميل بيانات المرضى…", academic: "مشروع أكاديمي · ليس للتشخيص الطبي",
     heroTitle: "لوحة معلومات الرعاية الصحية", heroSubtitle: "تابعي قياسات المرضى واستكشفي نتائج التنبؤ المبكر بالإنتان.",
     sample: "عينة معالجة من 100 مريض", fullCohort: "المجموعة الكاملة · ملخص المشروع المحفوظ", patients: "إجمالي المرضى", records: "سجلات بالساعة", sepsisRecords: "سجلات الإنتان", sepsisPatients: "مرضى ظهر لديهم إنتان", researchDataset: "بيانات PhysioNet 2019",
@@ -56,10 +58,19 @@ const I18N = {
   },
 };
 
+Object.assign(I18N.en,{tourIcuTitle:"Explore Live ICU",tourIcuText:"Watch synthetic bedside readings update, open a bed for its recent history, and review the alert log.",tourPipelineTitle:"Replay the data pipeline",tourPipelineText:"Start the historical replay to see batch counts, processing speed, latency, and data quality.",tourRolesTitle:"Try the hospital workflow",tourRolesText:"Switch between doctor, nurse, administrator, and data engineer. Start an example scenario to follow acknowledgement and review."});
+Object.assign(I18N.ar,{tourIcuTitle:"استكشفي العناية المباشرة",tourIcuText:"تابعي تحديث القياسات الاصطناعية، وافتحي أي سرير لعرض تاريخه وسجل الإنذارات.",tourPipelineTitle:"شاهدي إعادة تشغيل البيانات",tourPipelineText:"ابدئي الإعادة التاريخية لمتابعة عدد السجلات وسرعة المعالجة وزمنها وجودة البيانات.",tourRolesTitle:"جرّبي سير العمل بالمستشفى",tourRolesText:"بدّلي بين الطبيب والتمريض والمسؤول ومهندس البيانات. ابدئي سيناريو تجريبيًا لمتابعة تأكيد الإنذار ومراجعته."});
+I18N.en.tourModelsText="Compare model metrics, inspect false alerts, and open Alert reduction to explore the trade-off with recall.";
+I18N.ar.tourModelsText="قارني مقاييس النماذج وافحصي الإنذارات الكاذبة، وافتحي تقليل الإنذارات لاستكشاف أثره على الاستدعاء.";
 const state = { language: localStorage.getItem("nbda-language") || "en", theme: localStorage.getItem("nbda-theme") || "light", page: "overview", modelTab: "performance", overview: null, models: null, vitalFeature: "HR", selectedPatient: "", filters: { age_group: "All", gender: "All", sepsis: "All" }, threshold: .5, prediction: null, tourActive: false, tourStep: 0, icu: { sessionId: sessionStorage.getItem("nbda-icu-session") || (crypto.randomUUID?.().replaceAll("-", "") || `${Date.now()}_${Math.random().toString(36).slice(2)}`), count: 6, tick: 0, paused: false, snapshot: null, selected: null, timer: null, previous: null, alerts: [], newAlertKeys: [], animateNext: true, loading: false, error: "" } };
 sessionStorage.setItem("nbda-icu-session", state.icu.sessionId);
-const TOUR_PAGES = ["overview", "explore", "vitals", "models", "about"];
-const TOUR_COPY = [["tourOverviewTitle","tourOverviewText"],["tourExploreTitle","tourExploreText"],["tourVitalsTitle","tourVitalsText"],["tourModelsTitle","tourModelsText"],["tourAboutTitle","tourAboutText"]];
+const TOUR_STEPS = [
+  ["overview","tourOverviewTitle","tourOverviewText"], ["explore","tourExploreTitle","tourExploreText"],
+  ["vitals","tourVitalsTitle","tourVitalsText"], ["icu","tourIcuTitle","tourIcuText"],
+  ["models","tourModelsTitle","tourModelsText"], ["pipeline","tourPipelineTitle","tourPipelineText"],
+  ["roles","tourRolesTitle","tourRolesText"], ["about","tourAboutTitle","tourAboutText"]
+];
+const TOUR_PAGES = TOUR_STEPS.map(([page])=>page);
 const app = document.getElementById("app");
 const $ = (s, root = document) => root.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
@@ -83,13 +94,61 @@ function renderNavigation() {
 
 function welcome(title, subtitle, meta = t("sample")) {
   const homeActions = state.page === "overview" ? `<div class="welcome-actions"><a class="hero-action primary" href="#explore" data-hero-page="explore">${esc(t("heroExplore"))}<span aria-hidden="true">→</span></a><a class="hero-action secondary" href="#models" data-hero-page="models">${esc(t("heroModels"))}</a><button class="hero-action secondary tour-start" type="button" data-start-tour>${esc(t("heroTour"))}</button></div>` : "";
+  if(state.page==="overview")return `<section class="welcome welcome-home home-hero"><div class="welcome-copy"><div class="eyebrow">NBDA · ${esc(t("cohort"))}</div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p>${homeActions}<div class="welcome-meta">◷ &nbsp;${esc(meta)}</div></div>${heroArtwork()}</section>`;
+  if(state.page==="explore"){
+    const ar=state.language==="ar";
+    return `<section class="welcome exploration-hero">
+      <div class="welcome-copy"><div class="eyebrow">NBDA / ${esc(t("nav").explore)}</div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div>
+      <figure class="exploration-art">
+        <exploration-hologram>
+          <img src="/assets/exploration-hologram-reference.png" alt="${ar?"هولوجرام طبي مع شاشات تحليل توضيحية":"Medical hologram with illustrative analytics panels"}" width="1600" height="900" decoding="async">
+          <canvas tabindex="0" role="img" aria-label="${ar?"مجسم طبي، اسحبي للتدوير":"Medical 3D scene, drag to rotate"}"></canvas>
+        </exploration-hologram>
+      </figure>
+    </section>`;
+  }
   const hasPageArt=["explore","vitals","models"].includes(state.page);
-  return `<section class="welcome ${state.page==="overview"?"welcome-home":""} ${hasPageArt?"welcome-with-art":""}"><div class="welcome-copy"><div class="eyebrow">NBDA / ${NAV.indexOf(state.page) + 1 || 1} · ${esc(t("cohort"))}</div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p>${homeActions}</div>${state.page==="overview"?heroArtwork():pageArtwork()}<div class="welcome-meta">◷ &nbsp;${esc(meta)}</div></section>`;
+  return `<section class="welcome ${state.page==="overview"?"welcome-home":""} ${state.page==="models"?"welcome-models":""} ${hasPageArt?"welcome-with-art":""}"><div class="welcome-copy"><div class="eyebrow">NBDA / ${NAV.indexOf(state.page) + 1 || 1} · ${esc(t("cohort"))}</div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p>${homeActions}</div>${state.page==="overview"?heroArtwork():pageArtwork()}<div class="welcome-meta">◷ &nbsp;${esc(meta)}</div></section>`;
 }
-function pageArtwork(){const pages={explore:{image:IMAGES.research,alt:state.language==="ar"?"فريق بحثي يعمل أمام شاشة في المختبر":"Research team working at a laboratory computer",label:state.language==="ar"?"استكشاف البيانات":"DATA EXPLORATION",motion:"dots",credit:"Toon Lambrechts · Unsplash",href:"https://unsplash.com/photos/a-few-people-in-blue-lab-coats-looking-at-a-computer-screen-FYToaJdSTWA"},vitals:{image:IMAGES.monitor,alt:state.language==="ar"?"لقطة قريبة لشاشة مراقبة طبية":"Close-up of a medical monitor displaying vital signs",label:state.language==="ar"?"العلامات الحيوية":"VITAL SIGNS",motion:"scan",credit:"Alexander Mass · Unsplash",href:"https://unsplash.com/photos/close-up-of-a-medical-monitor-displaying-vital-signs-gzTKtM5biaA"},models:{image:IMAGES.signal,alt:state.language==="ar"?"شاشة طبية تعرض موجات العلامات الحيوية":"Medical monitor showing vital-sign waveforms",label:state.language==="ar"?"تحليل النماذج":"MODEL ANALYSIS",motion:"bars",credit:"Jair Lázaro · Unsplash",href:"https://unsplash.com/photos/medical-monitor-displaying-vital-signs-0lrJo37r6Nk"}};const item=pages[state.page];if(!item)return "";return `<figure class="page-art motion-${item.motion}"><img ${responsiveImage(item.image,600,1000,"(max-width: 650px) calc(100vw - 56px), 28vw")} alt="${esc(item.alt)}" loading="lazy"><span class="page-art-wash"></span><span class="page-art-label"><i></i>${esc(item.label)}</span><div class="page-motion" aria-hidden="true">${item.motion==="dots"?'<i></i><i></i><i></i><i></i><i></i><i></i>':item.motion==="scan"?'<i></i>':'<i></i><i></i><i></i><i></i><i></i>'}</div><figcaption><a href="${item.href}" target="_blank" rel="noreferrer">${esc(item.credit)}</a></figcaption></figure>`}
+function pageArtwork(){
+  if(state.page==="models"){
+    const ar=state.language==="ar";
+    return `<figure class="page-art model-evaluation-art">
+      <img src="/assets/model-evaluation-illustration.png" width="461" height="532" alt="${ar?"روبوت طبي يعرض لوحة ذكاء اصطناعي":"Medical robot presenting an AI healthcare panel"}" decoding="async">
+    </figure>`;
+  }
+  if(state.page==="vitals"){
+    const ar=state.language==="ar";
+    return `<figure class="page-art vitals-3d-art" aria-label="${ar?"بطاقة ثلاثية الأبعاد لعرض نبض القلب":"3D heart rate display"}">
+      <div class="vitals-card-scene" aria-hidden="true"><div class="vitals-card-depth"></div>
+        <div class="vitals-card-face"><div class="vitals-card-top"><span class="vitals-heart">♥</span><span data-vitals-hero-name>${ar?"معدل ضربات القلب":"Heart Rate"}</span><i></i><b><span data-vitals-hero-value>—</span> <small data-vitals-hero-unit></small></b></div>
+          <svg viewBox="0 0 220 80" preserveAspectRatio="none"><path data-vitals-hero-wave d="M2 42H39L49 36 58 49 69 17 81 63 94 33 103 43H126L138 39 148 13 158 66 170 34 181 44H218"/></svg>
+        </div><span class="vitals-card-halo"></span>
+      </div><figcaption>${ar?"تصميم توضيحي":"Illustrative display"}</figcaption></figure>`;
+  }
+  const pages={explore:{image:IMAGES.research,alt:state.language==="ar"?"فريق بحثي يعمل أمام شاشة في المختبر":"Research team working at a laboratory computer",label:state.language==="ar"?"استكشاف البيانات":"DATA EXPLORATION",motion:"dots",credit:"Toon Lambrechts · Unsplash",href:"https://unsplash.com/photos/a-few-people-in-blue-lab-coats-looking-at-a-computer-screen-FYToaJdSTWA"},models:{image:IMAGES.signal,alt:state.language==="ar"?"شاشة طبية تعرض موجات العلامات الحيوية":"Medical monitor showing vital-sign waveforms",label:state.language==="ar"?"تحليل النماذج":"MODEL ANALYSIS",motion:"bars",credit:"Jair Lázaro · Unsplash",href:"https://unsplash.com/photos/medical-monitor-displaying-vital-signs-0lrJo37r6Nk"}};
+  const item=pages[state.page];if(!item)return "";
+  return `<figure class="page-art motion-${item.motion}"><img ${responsiveImage(item.image,600,1000,"(max-width: 650px) calc(100vw - 56px), 28vw")} alt="${esc(item.alt)}" loading="lazy"><span class="page-art-wash"></span><span class="page-art-label"><i></i>${esc(item.label)}</span><div class="page-motion"><i></i><i></i><i></i></div><figcaption><a href="${item.href}" target="_blank" rel="noreferrer">${esc(item.credit)}</a></figcaption></figure>`
+}
 function responsiveImage(url, mobileWidth, desktopWidth, sizes){const mobile=url.replace(/w=\d+/,`w=${mobileWidth}`),desktop=url.replace(/w=\d+/,`w=${desktopWidth}`);return `src="${desktop}" srcset="${mobile} ${mobileWidth}w, ${desktop} ${desktopWidth}w" sizes="${sizes}" decoding="async"`;}
 function imageMotionOverlay(){const label=state.language==="ar"?"إشارات حيوية":"VITAL SIGNALS";return `<svg class="photo-ecg" viewBox="0 0 520 130" aria-hidden="true"><path d="M8 69h105l24-4 22-44 37 93 35-69 24 26h78l24-3 22-39 30 72 27-36h99"/></svg><span class="photo-motion-badge"><i></i>${esc(label)}</span>`;}
-function heroArtwork(){const ar=state.language==="ar",label=ar?"مجسم توضيحي ثلاثي الأبعاد لشاشة مراقبة طبية":"3D illustration of a medical telemetry monitor",demo=ar?"بيانات توضيحية":"ILLUSTRATIVE DATA",hr=ar?"النبض":"HEART RATE",spo=ar?"الأكسجين":"OXYGEN",bp=ar?"الضغط":"BLOOD PRESSURE",resp=ar?"التنفس":"RESPIRATION",status=ar?"مباشر":"LIVE";return `<figure class="hero-art hero-3d" role="img" aria-label="${label}"><div class="monitor-atmosphere" aria-hidden="true"><span class="monitor-orbit orbit-one"></span><span class="monitor-orbit orbit-two"></span><span class="monitor-spark spark-one"></span><span class="monitor-spark spark-two"></span><span class="monitor-spark spark-three"></span><span class="monitor-float-tag tag-data">✦ &nbsp;${demo}</span><span class="monitor-float-tag tag-horizon">6h &nbsp;${ar?"تنبؤ":"OUTLOOK"}</span><div class="monitor-device"><div class="monitor-bezel"><div class="monitor-display"><div class="monitor-topline"><span class="monitor-brand"><i></i> NBDA · TELEMETRY</span><span class="monitor-live"><i></i>${status}</span></div><svg class="monitor-wave" viewBox="0 0 520 116" preserveAspectRatio="none"><path d="M0 60h65l15-3 12-22 17 50 18-37 12 12h47l14-2 12-18 18 38 16-28 12 10h64l14-2 13-21 18 43 18-31 13 12h57l15-2 12-18 17 39 14-27 14 8h55"/></svg><div class="monitor-vitals"><div><span>${hr}</span><strong>82<small>bpm</small></strong></div><div><span>${spo}</span><strong>97<small>%</small></strong></div><div><span>${bp}</span><strong>118/76<small>mmHg</small></strong></div><div><span>${resp}</span><strong>16<small>/min</small></strong></div></div></div></div><div class="monitor-neck"></div><div class="monitor-foot"></div></div></div></figure>`}
+function homeIllustrationMetrics(){
+  const ar=state.language==="ar", full=state.overview?.full_cohort||{}, sample=state.overview?.sample||{};
+  const patients=full.total_patients??sample.patients, records=full.total_records??sample.records;
+  const rows=(state.models?.comparison||[]).filter(row=>row.Model&&row.F1_Score!=null&&Number.isFinite(Number(row.F1_Score)));
+  const best=rows.reduce((a,b)=>!a||Number(b.F1_Score)>Number(a.F1_Score)?b:a,null);
+  const metrics=[];
+  if(patients!=null)metrics.push([ar?"المرضى":"Patients",number(patients)]);
+  if(records!=null)metrics.push([ar?"السجلات":"Records",number(records)]);
+  if(best)metrics.push([ar?"الأعلى في F1":"Highest F1",String(best.Model)]);
+  return metrics.map(([label,value])=>`<div class="home-art-metric"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join("");
+}
+function heroArtwork(){
+  return `<div class="home-artwork">
+    ${window.HomeHologram.markup(state.language)}
+    <div class="home-art-metrics" aria-live="polite">${homeIllustrationMetrics()}</div>
+  </div>`;
+}
 function section(title, subtitle = "") { return `<div class="section-heading"><div><h2>${esc(title)}</h2>${subtitle ? `<p>${esc(subtitle)}</p>` : ""}</div></div>`; }
 function kpi(label, value, note, extra = "", icon = "✦") { return `<article class="kpi ${extra}"><div class="kpi-top"><span class="kpi-label">${esc(label)}</span><span class="kpi-icon" aria-hidden="true">${icon}</span></div><div class="kpi-value" data-count-final="${esc(value)}">${esc(value)}</div><div class="kpi-foot">${esc(note)}</div></article>`; }
 function card(title, content, subtitle = "", extra = "") { return `<article class="card ${extra}"><div class="card-head"><div><h3>${esc(title)}</h3>${subtitle ? `<p>${esc(subtitle)}</p>` : ""}</div></div>${content}</article>`; }
@@ -115,7 +174,28 @@ async function renderOverview() {
   const data = state.overview || (state.overview = await endpoint("/api/overview"));
   const full = data.full_cohort || {}, sample = data.sample || {};
   app.innerHTML = `${welcome(t("heroTitle"), t("heroSubtitle"), t("researchDataset"))}${section(t("overview"), t("overviewHint"))}<div class="data-scope-grid" aria-label="${esc(t("dataScope"))}"><div class="data-scope full"><span class="scope-dot"></span><div><strong>${esc(t("scopeFull"))}</strong><small>${esc(t("scopeFullDetail"))}</small></div></div><div class="data-scope sample"><span class="scope-dot"></span><div><strong>${esc(t("scopeSample"))}</strong><small>${esc(t("scopeSampleDetail"))}</small></div></div></div><div class="kpi-grid">${kpi(t("patients"), number(full.total_patients || sample.patients), t("fullCohort"), "", "♙")}${kpi(t("records"), formatCohort(full.total_records || sample.records), t("fullCohort"), "", "▤")}${kpi(t("sepsisRecords"), number(full.sepsis_records || sample.sepsis_records), t("fullCohort"), "sepsis", "⌁")}${kpi(t("sepsisPatients"), number(full.sepsis_patients || sample.sepsis_patients), t("fullCohort"), "sepsis", "♥")}</div><div class="card-grid overview-charts" style="margin-top:17px">${card(t("sepsisDistribution"), donutChart(sample.labels || {},undefined,"#dc6877","#557fed"), t("sepsisDistributionSub"))}${card(t("patientAge"), barChart(sample.age_histogram, {aria:t("patientAgeSub")}), t("patientAgeSub"))}<div class="summary-card" style="grid-column:1/-1"><h3>${esc(t("datasetPipeline"))}</h3><p>${esc(t("pipelineText"))}</p><div class="summary-points"><span>PhysioNet 2019</span><span>PySpark</span><span>Logistic Regression</span><span>Random Forest</span><span>6-hour horizon</span></div></div></div>`;
+  window.HomeHologram.mount(app);
+  app.insertAdjacentHTML("beforeend", workspaceShortcuts());
+  if(!state.models){
+    endpoint("/api/models").then(models=>{
+      state.models=models;
+      if(state.page==="overview"){
+        const target=app.querySelector(".home-art-metrics");
+        if(target)target.innerHTML=homeIllustrationMetrics();
+      }
+    }).catch(()=>{});
+  }
   animateKpis();
+}
+function workspaceShortcuts(){
+  const ar=state.language==="ar";
+  const items=[
+    ["icu",ar?"تابعي القياسات والإنذارات في محاكاة العناية.":"Explore simulated bedside readings and alerts."],
+    ["models",ar?"قارني أداء النماذج وجرّبي تقليل الإنذارات.":"Compare model metrics and alert reduction policies."],
+    ["pipeline",ar?"أعيدي تشغيل البيانات وراقبي جودة المعالجة.":"Replay historical data and inspect processing quality."],
+    ["roles",ar?"جرّبي أدوار الفريق وسجل مراجعة الإنذارات.":"Explore team roles and the alert review workflow."]
+  ];
+  return `<section class="workspace-shortcuts"><header><div><span class="eyebrow">NBDA</span><h2>${ar?"مساحات العمل":"Workspaces"}</h2><p>${ar?"انتقلي مباشرة إلى أدوات المشروع.":"Jump directly to the project tools."}</p></div></header><div class="workspace-grid">${items.map(([page,description],i)=>`<a class="workspace-card workspace-${page}" href="#${page}" data-hero-page="${page}"><span class="workspace-icon" aria-hidden="true">${ICONS[page]}</span><span class="workspace-index" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><strong>${esc(t("nav")[page])}</strong><p>${esc(description)}</p><span class="workspace-arrow" aria-hidden="true">${ar?"←":"→"}</span></a>`).join("")}</div></section>`;
 }
 function animateKpis(){const locale=state.language==="ar"?"ar-EG":"en-US";app.querySelectorAll(".kpi-value[data-count-final]").forEach((node,index)=>{const final=node.dataset.countFinal;const ascii=final.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٬,]/g,"").replace(/٫/g,".");const target=parseFloat(ascii),suffix=/M$/i.test(ascii)?"M":"";if(!Number.isFinite(target))return;const precision=(ascii.match(/\.(\d+)/)||[])[1]?.length||0,start=performance.now(),delay=index*75,duration=850;const tick=now=>{const p=Math.min(1,Math.max(0,(now-start-delay)/duration)),ease=1-Math.pow(1-p,3);node.textContent=new Intl.NumberFormat(locale,{maximumFractionDigits:precision,minimumFractionDigits:precision}).format(target*ease)+suffix;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
 
@@ -155,6 +235,15 @@ async function renderVitals() {
   const legend=`<div class="vital-color-key"><strong>${esc(t("colorKey"))}</strong><div>${VITAL_KEYS.map(key=>`<span><i style="--key-color:${VITAL_COLORS[key]}"></i>${esc(t(VITAL_NAMES[key]))}</span>`).join("")}</div></div>`;
   const labelNote=labelStart!=null?`<div class="sepsis-label-note"><span class="sepsis-label-key"></span><div><strong>${esc(t("sepsisLabelStart"))} · ${esc(t("hour"))} ${number(labelStart)}</strong><p>${esc(t("sepsisLabelNote"))}</p></div></div>`:`<div class="sepsis-label-note is-empty"><span class="sepsis-label-key"></span><div><strong>${esc(t("noSepsisLabel"))}</strong></div></div>`;
   app.innerHTML=`${welcome(t("vitalMonitoring"),t("vitalMonitoringSub"))}<div class="toolbar vital-toolbar"><div class="vital-display"><span class="vital-emblem" style="--vital-color:${color}">${vitalIcon(state.vitalFeature)}</span><span><strong>${esc(t(VITAL_NAMES[state.vitalFeature]))}</strong><small>${esc(m.label||state.vitalFeature)} · ${esc(m.unit||"")}</small></span></div><div class="field"><label for="patient-select">${esc(t("patient"))}</label><select id="patient-select"><option value="">${esc(t("selectPatient"))}</option>${data.patients.map(id=>`<option value="${esc(id)}" ${id===state.selectedPatient?"selected":""}>${esc(id)}</option>`).join("")}</select></div><div class="field"><label for="vital-select">${esc(t("vital"))}</label><select id="vital-select">${VITAL_KEYS.map(key=>`<option value="${key}" ${key===state.vitalFeature?"selected":""}>${esc(t(VITAL_NAMES[key]))} (${key})</option>`).join("")}</select></div><span class="filter-chip">${esc(m.unit||"")}</span></div><div class="vital-insights"><article class="vital-insight" style="--insight-color:${color}"><span>${esc(t("lastReading"))}</span><strong>${esc(latestValue)}</strong><small>${esc(state.selectedPatient)}</small></article><article class="vital-insight" style="--insight-color:${color}"><span>${esc(t("trendChange"))}</span><strong>${esc(deltaValue)}</strong><small>${esc(state.selectedPatient?`${number(readings.length)} ${t("hour")}`:"")}</small></article><article class="vital-insight sepsis-insight"><span>${esc(t("sepsisLabelStart"))}</span><strong>${labelStart!=null?`${esc(t("hour"))} ${number(labelStart)}`:"—"}</strong><small>${labelStart!=null?esc(t("sepsisBand")):esc(t("noSepsisLabel"))}</small></article></div><div class="stat-row">${statCard(t("average"),`${data.mean} ${m.unit}`)}${statCard(t("median"),`${data.median} ${m.unit}`)}${statCard(t("missing"),`${data.missing_percent}%`)}</div><div class="card-grid">${card(t("hourlyTrend"),`${trend.length?lineChart(trend,"ICULOS",state.vitalFeature,color,labelRanges,labelStart):`<div class="empty-note">${esc(state.selectedPatient?t("emptyTrend"):t("selectPatient"))}</div>`}${labelNote}${legend}`,`${state.selectedPatient?esc(state.selectedPatient):""} · ${esc(t(VITAL_NAMES[state.vitalFeature]))} (${esc(m.unit)})`)}${card(t("acrossSepsis"),`<div class="hbar-list">${Object.entries(data.means_by_sepsis||{}).map(([label,val])=>hbar(label,val,Math.max(...Object.values(data.means_by_sepsis||{})),`${val} ${m.unit}`,label==="Sepsis"?"#dc6877":color)).join("")}</div>`,`${esc(t(VITAL_NAMES[state.vitalFeature]))} (${esc(m.unit)})`)}</div>`;
+  const hero=app.querySelector(".vitals-3d-art");
+  if(hero){
+    hero.style.setProperty("--vital-accent",color);
+    hero.querySelector("[data-vitals-hero-name]").textContent=t(VITAL_NAMES[state.vitalFeature]);
+    hero.querySelector("[data-vitals-hero-value]").textContent=hasPatient&&Number.isFinite(last)?number(last):"—";
+    hero.querySelector("[data-vitals-hero-unit]").textContent=m.unit||"";
+    const shapes={HR:"M2 42H39L49 36 58 49 69 17 81 63 94 33 103 43H126L138 39 148 13 158 66 170 34 181 44H218",O2Sat:"M2 45H34L45 43 58 39 70 38 84 40 98 37 112 36 126 39 140 36 154 35 168 38 182 34H218",SBP:"M2 45H34L47 43 60 39 75 41 88 35 102 38 116 31 130 36 145 27 160 31 176 22 192 26 218 15",MAP:"M2 43H33L48 40 63 42 78 35 93 38 108 31 123 35 138 29 153 33 168 26 183 30 200 22 218 25",DBP:"M2 46H38L54 44 69 40 84 43 99 38 114 39 129 34 144 37 159 31 174 34 190 28 218 30",Resp:"M2 42C18 20 30 64 46 42S74 20 90 42 118 64 134 42 162 20 178 42 202 61 218 42",Temp:"M2 43H40L55 42 69 39 84 38 99 36 114 34 129 31 144 30 159 27 174 25 190 22 218 18",Glucose:"M2 44H34L49 40 64 43 79 36 94 39 109 31 124 36 139 27 154 31 169 25 184 28 201 20 218 22"};
+    hero.querySelector("[data-vitals-hero-wave]").setAttribute("d",shapes[state.vitalFeature]||shapes.HR);
+  }
   app.insertAdjacentHTML("beforeend",patientJourney(data.trend||[],labelStart,labelRanges,hasPatient));
   $("#patient-select").addEventListener("change",e=>{state.selectedPatient=e.target.value;renderVitals().catch(showError)});
   $("#vital-select").addEventListener("change",e=>{state.vitalFeature=e.target.value;renderVitals().catch(showError)});
@@ -195,17 +284,38 @@ function lineChart(rows,xKey,yKey,color="#5879e8",labelRanges=[],labelStart=null
 
 async function renderModels() {
   const data=state.models||(state.models=await endpoint("/api/models"));
-  const tabs=[["performance",t("performance")],["confusion",t("confusion")],["importance",t("featureImportance")],["prediction",t("prediction")],["threshold",t("threshold")]];
+  const tabs=[["performance",t("performance")],["confusion",t("confusion")],["importance",t("featureImportance")],["prediction",t("prediction")],["threshold",t("threshold")],["alertEval",window.AlertEvaluation.tab(state.language)]];
   app.innerHTML=`${welcome(t("modelsTitle"),t("modelsSub"))}<div class="model-tabs" role="tablist">${tabs.map(([id,label])=>`<button class="model-tab ${state.modelTab===id?"active":""}" data-model-tab="${id}" role="tab" aria-selected="${state.modelTab===id}">${esc(label)}</button>`).join("")}</div><div id="model-content"></div>`;
   $$("[data-model-tab]").forEach(btn=>btn.addEventListener("click",()=>{state.modelTab=btn.dataset.modelTab;renderModels().catch(showError)}));
   const target=$("#model-content");
-  if(state.modelTab==="performance") target.innerHTML=renderPerformance(data);
+  if(state.modelTab==="performance"){target.innerHTML=renderPerformance(data);bindModelComparison(target,data)}
   else if(state.modelTab==="confusion")target.innerHTML=renderConfusion(data);
   else if(state.modelTab==="importance")target.innerHTML=renderImportance(data);
   else if(state.modelTab==="prediction")renderPrediction(target);
-  else renderThreshold(target);
+  else if(state.modelTab==="threshold")renderThreshold(target);
+  else window.AlertEvaluation.mount(target,state.language);
 }
 function $$(selector,root=document){return [...root.querySelectorAll(selector)]}
+let modelCompareMetric="Precision";
+const MODEL_COMPARE_METRICS=[["Precision","precision"],["Recall","recall"],["F1_Score","f1"],["Accuracy","accuracy"],["PR_AUC","prauc"],["ROC_AUC","rocauc"]];
+function modelComparisonRows(data){
+  return (data.comparison||[]).map(model=>{
+    const name=String(model.Model||"Model"),value=Number(model[modelCompareMetric]);
+    const valid=model[modelCompareMetric]!=null&&Number.isFinite(value)&&value>=0&&value<=1;
+    return `<div class="compare-chart-row ${name.toLowerCase().includes("forest")?"forest":"linear"}"><strong>${esc(name)}</strong><div class="compare-chart-track" aria-hidden="true"><span style="width:${valid?value*100:0}%"></span></div><b>${valid?percent(value,2):"—"}</b></div>`;
+  }).join("");
+}
+function modelComparisonPanel(data){
+  const ar=state.language==="ar",title=ar?"مقارنة المقاييس":"Compare metrics",sub=ar?"اختاري مقياسًا لمقارنة نتائج النموذجين المحفوظة على مجموعة الاختبار.":"Choose a metric to compare the saved test-set results for both models.";
+  return `<section class="model-compare-panel"><header><div><h3>${title}</h3><p>${sub}</p></div></header><div class="compare-metric-options" role="group" aria-label="${title}">${MODEL_COMPARE_METRICS.map(([key,label])=>`<button type="button" data-compare-metric="${key}" aria-pressed="${key===modelCompareMetric}">${esc(t(label))}</button>`).join("")}</div><div class="compare-chart" aria-live="polite"><div class="compare-chart-rows">${modelComparisonRows(data)}</div><div class="compare-chart-scale" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div></section>`;
+}
+function bindModelComparison(target,data){
+  target.querySelectorAll("[data-compare-metric]").forEach(button=>button.addEventListener("click",()=>{
+    modelCompareMetric=button.dataset.compareMetric;
+    target.querySelectorAll("[data-compare-metric]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+    target.querySelector(".compare-chart-rows").innerHTML=modelComparisonRows(data);
+  }));
+}
 const MODEL_COPY={
   en:{label:"MODEL",precision:"Of the positive alerts, how many matched the dataset label?",recall:"Of the positive dataset labels, how many did the model find?",context:"Sepsis labels are uncommon in this dataset, so accuracy alone does not tell the whole story."},
   ar:{label:"النموذج",precision:"من الإنذارات الإيجابية التي أطلقها النموذج، كم منها وافق وسم البيانات؟",recall:"من وسوم الإنتان الإيجابية في البيانات، كم حالة اكتشفها النموذج؟",context:"وسوم الإنتان قليلة في هذه البيانات، لذلك لا تكفي الدقة وحدها لتقييم النموذج."}
@@ -225,13 +335,13 @@ function renderPerformance(data){
     return `<article class="model-card model-comparison-card ${modelKey}" style="--model-order:${index}"><div class="model-comparison-head"><span class="model-cube" aria-hidden="true"><i></i></span><div><small>${esc(copy.label)} ${String(index+1).padStart(2,"0")}</small><h3>${esc(modelName)}</h3></div></div><div class="model-feature-grid">${featured}</div><div class="model-support-grid">${supporting}</div></article>`;
   }).join("");
   const alertStory=renderAlertInterpretation(data.confusion_matrices||{});
-  return `${section(t("compare"),t("modelsSub"))}<div class="model-meaning-guide"><span class="meaning-icon" aria-hidden="true">↗</span><div><strong>${esc(t("precision"))} &amp; ${esc(t("recall"))}</strong><p>${esc(copy.context)}</p></div></div><div class="model-cards model-comparison">${cards}</div>${alertStory}${card(t("testMatrixNote"),`<div class="notice">${esc(t("testMatrixNote"))}</div>`)}`;
+  return `${section(t("compare"),t("modelsSub"))}<div class="model-meaning-guide"><span class="meaning-icon" aria-hidden="true">↗</span><div><strong>${esc(t("precision"))} &amp; ${esc(t("recall"))}</strong><p>${esc(copy.context)}</p></div></div><div class="model-cards model-comparison">${cards}</div>${modelComparisonPanel(data)}${alertStory}${card(t("testMatrixNote"),`<div class="notice">${esc(t("testMatrixNote"))}</div>`)}`;
 }
 function renderAlertInterpretation(matrices){
   const rows=Object.entries(matrices).map(([model,m])=>{
     const tp=Number(m.tp||0),fp=Number(m.fp||0),alerts=tp+fp,precision=alerts?tp/alerts:0,pct=Math.max(0,Math.min(100,precision*100));
     const aria=`${number(tp)} ${t("matchedLabels")}, ${number(fp)} ${t("falseAlarms")}, ${percent(precision,2)} ${t("alertPrecisionLabel")}`;
-    return `<article class="alert-model-card"><div class="alert-model-head"><h3>${esc(model)}</h3><strong>${percent(precision,2)}</strong></div><p class="alert-model-caption">${esc(t("alertPrecisionLabel"))}</p><div class="alert-ratio" role="img" aria-label="${esc(aria)}"><span class="alert-ratio-match" style="width:${pct}%"></span></div><div class="alert-counts"><div><span>${esc(t("positiveAlerts"))}</span><strong>${number(alerts)}</strong></div><div class="matched"><span>${esc(t("matchedLabels"))}</span><strong>${number(tp)}</strong></div><div class="false"><span>${esc(t("falseAlarms"))}</span><strong>${number(fp)}</strong></div></div></article>`;
+    return `<article class="alert-model-card"><div class="alert-model-head"><h3>${esc(model)}</h3><strong>${percent(precision,2)}</strong></div><p class="alert-model-caption">${esc(t("alertPrecisionLabel"))}</p><div class="alert-ratio" role="img" aria-label="${esc(aria)}"><span class="alert-ratio-match" style="width:${pct}%"></span></div><div class="alert-ratio-key"><span class="matched"><i></i>${esc(t("matchedLabels"))} <b>${percent(precision,2)}</b></span><span class="false"><i></i>${esc(t("falseAlarms"))} <b>${percent(alerts?fp/alerts:0,2)}</b></span></div><div class="alert-counts"><div><span>${esc(t("positiveAlerts"))}</span><strong>${number(alerts)}</strong></div><div class="matched"><span>${esc(t("matchedLabels"))}</span><strong>${number(tp)}</strong></div><div class="false"><span>${esc(t("falseAlarms"))}</span><strong>${number(fp)}</strong></div></div></article>`;
   }).join("");
   if(!rows)return "";
   return `${section(t("alertMeaningTitle"),t("alertMeaningSub"))}<div class="alert-model-grid">${rows}</div><p class="alert-limit-note">${esc(t("alertLimitNote"))}</p>`;
@@ -284,7 +394,16 @@ function thresholdChart(points,current){
   return `<svg class="threshold-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Threshold precision recall and F1 chart">${ygrid}${lines}<line x1="${x}" x2="${x}" y1="${p.t}" y2="${h-p.b}" stroke="#63749b" stroke-dasharray="4 4"/>${xlabels}<text x="${p.l}" y="12" fill="#557fed" font-size="10">● ${esc(t("precision"))}</text><text x="${p.l+120}" y="12" fill="#37a8d8" font-size="10">● ${esc(t("recall"))}</text><text x="${p.l+235}" y="12" fill="#dc6877" font-size="10">● ${esc(t("f1"))}</text></svg>`;
 }
 
-function renderAbout(){const flow=state.language==="ar"?["قياسات حيوية","تجهيز البيانات","نموذج ML","توقع ٦ ساعات"]:["Vital signals","Data prep","ML model","6-hour outlook"];app.innerHTML=`${welcome(t("aboutTitle"),t("aboutSub"))}<div class="about-grid"><article class="about-card"><span class="about-icon">${aboutIcon("dataset")}</span><h3>${esc(t("datasetTitle"))}</h3><p>${esc(t("datasetText"))}</p></article><article class="about-card"><span class="about-icon">${aboutIcon("pipeline")}</span><h3>${esc(t("pipelineTitle"))}</h3><p>${esc(t("pipelineText2"))}</p></article><article class="about-card"><span class="about-icon">${aboutIcon("limits")}</span><h3>${esc(t("limitationTitle"))}</h3><p>${esc(t("limitationText"))}</p></article></div><figure class="about-photo"><img ${responsiveImage(IMAGES.telemetry,760,1400,"(max-width: 650px) calc(100vw - 30px), 90vw")} alt="${state.language==="ar"?"متخصص صحي يضبط شاشة مراقبة طبية":"Healthcare professional adjusting a clinical monitor"}" loading="lazy"><span class="about-photo-wash"></span>${imageMotionOverlay()}<figcaption><strong>${state.language==="ar"?"القياسات الحيوية في سياقها الطبي":"Patient telemetry in a clinical setting"}</strong><a href="https://unsplash.com/photos/a-person-adjusts-a-medical-monitor-in-a-tiled-room-Scr5C6EGz9I" target="_blank" rel="noreferrer">${state.language==="ar"?"الصورة: Alexander Mass · Unsplash":"Photo: Alexander Mass · Unsplash"}</a></figcaption></figure><section class="pipeline-card"><div class="pipeline-copy"><span class="eyebrow">NBDA · WORKFLOW</span><h2>${esc(t("pipelineTitle"))}</h2><p>${esc(t("pipelineText"))}</p></div><div class="pipeline-flow" dir="${state.language==="ar"?"rtl":"ltr"}">${flow.map((label,i)=>`<div class="pipeline-node"><span>${aboutIcon(["dataset","pipeline","model","prediction"][i])}</span><strong>${esc(label)}</strong></div>${i<3?'<i class="pipeline-link" aria-hidden="true"></i>':""}`).join("")}</div></section><div class="summary-card tech-card" style="margin-top:15px"><h3>${esc(t("tech"))}</h3><p>Python API · PySpark · Spark MLlib · Responsive NBDA interface</p><div class="summary-points"><span>PhysioNet 2019</span><span>PySpark</span><span>Logistic Regression</span><span>Random Forest</span></div></div>`;}
+function renderAbout(){const flow=state.language==="ar"?["قياسات حيوية","تجهيز البيانات","نموذج ML","توقع ٦ ساعات"]:["Vital signals","Data prep","ML model","6-hour outlook"];app.innerHTML=`${aboutHero()}<div class="about-grid"><article class="about-card"><span class="about-icon">${aboutIcon("dataset")}</span><h3>${esc(t("datasetTitle"))}</h3><p>${esc(t("datasetText"))}</p></article><article class="about-card"><span class="about-icon">${aboutIcon("pipeline")}</span><h3>${esc(t("pipelineTitle"))}</h3><p>${esc(t("pipelineText2"))}</p></article><article class="about-card"><span class="about-icon">${aboutIcon("limits")}</span><h3>${esc(t("limitationTitle"))}</h3><p>${esc(t("limitationText"))}</p></article></div><section class="pipeline-card"><div class="pipeline-copy"><span class="eyebrow">NBDA · WORKFLOW</span><h2>${esc(t("pipelineTitle"))}</h2><p>${esc(t("pipelineText"))}</p></div><div class="pipeline-flow" dir="${state.language==="ar"?"rtl":"ltr"}">${flow.map((label,i)=>`<div class="pipeline-node"><span>${aboutIcon(["dataset","pipeline","model","prediction"][i])}</span><strong>${esc(label)}</strong></div>${i<3?'<i class="pipeline-link" aria-hidden="true"></i>':""}`).join("")}</div></section><div class="summary-card tech-card" style="margin-top:15px"><h3>${esc(t("tech"))}</h3><p>Python API · PySpark · Spark MLlib · Responsive NBDA interface</p><div class="summary-points"><span>PhysioNet 2019</span><span>PySpark</span><span>Logistic Regression</span><span>Random Forest</span></div></div>`;}
+function aboutHero(){
+  const ar=state.language==="ar";
+  return `<section class="about-hero">
+    <div class="about-hero-copy"><div class="eyebrow">NBDA · Patient Telemetry Analytics</div>
+      <h1>${esc(t("aboutTitle"))}</h1><p>${esc(t("aboutSub"))}</p></div>
+    <div class="about-hero-art"><img src="/assets/nbda-medical-emblem.png" width="1536" height="1024"
+      alt="${ar?"قلب وسماعة وشاشة مراقبة طبية":"Heart, stethoscope and medical monitor"}"></div>
+  </section>`;
+}
 function aboutIcon(name){const paths={dataset:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',pipeline:'<path d="M4 12h4l2-5 4 10 2-5h4"/>',limits:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',model:'<path d="M5 19V9m7 10V5m7 14v-7M3 21h18"/>',prediction:'<path d="M4 16 9 11l4 3 7-8"/><path d="M15 6h5v5"/>'};return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name]||paths.dataset}</svg>`}
 
 const ICU_COPY={
@@ -296,20 +415,24 @@ function icuPausedText(){return state.language==="ar"?"متوقفة مؤقتًا
 function icuSpark(bed){const vals=bed.history.map(p=>Number(p.HR)),lo=Math.min(...vals),span=Math.max(...vals)-lo||1,pts=vals.map((v,i)=>`${i*100/(vals.length-1||1)},${17-(v-lo)/span*12}`).join(" ");return '<svg class="icu-spark" viewBox="0 0 100 22" aria-label="Simulated heart rate trend"><polyline data-spark points="'+pts+'"/></svg>'}
 function icuBedMarkup(bed){const c=icuText(),risk=bed.risk==null?c.unknownModel:percent(bed.risk,1),riskValue=bed.risk==null?0:Math.min(100,Math.max(0,bed.risk*100)),bpValue=Math.min(100,Math.max(0,bed.bp_stability)),time=new Date(bed.updated_at).toLocaleTimeString(state.language==="ar"?"ar-EG":"en-US"),enter=state.icu.animateNext?" icu-enter":"";return `<button class="icu-bed-card${enter} status-${esc(bed.status)}" data-icu-open="${esc(bed.id)}" data-status="${esc(bed.status)}" style="--bed-delay:${Math.min(bed.bed*35,385)}ms"><div class="icu-bed-head"><span class="icu-bed-number"><small>${esc(c.bed)}</small><b>${number(bed.bed).padStart(2,"0")}</b></span><span class="icu-bed-patient"><strong>${esc(bed.id)}</strong><small>${esc(c.synthetic)}</small></span><i title="${esc(c[bed.status]||c.watch)}"></i></div><div class="icu-card-status"><span data-status-label>${esc(c[bed.status]||c.watch)}</span><span class="icu-monitoring-state"><i></i>${esc(c.live)}</span></div><div class="icu-vitals-grid"><span class="vital-hr"><small>${esc(c.hr)}</small><strong data-vital="HR">${number(bed.vitals.HR)} <em>bpm</em></strong></span><span class="vital-o2"><small>${esc(c.o2)}</small><strong data-vital="O2Sat">${number(bed.vitals.O2Sat)}<em>%</em></strong></span><span class="vital-resp"><small>${esc(c.resp)}</small><strong data-vital="Resp">${number(bed.vitals.Resp)}<em>/min</em></strong></span><span class="vital-bp"><small>${esc(c.bp)}</small><strong data-vital="BP">${number(bed.vitals.SBP)} / ${number(bed.vitals.DBP)} <em>mmHg</em></strong></span></div><div class="icu-signal-row"><span>HR · ${esc(c.recent)}</span>${icuSpark(bed)}</div><div class="icu-risk ${esc(bed.risk_category)}"><div class="icu-risk-heading"><span>${esc(c.risk)}</span><b data-risk>${risk}</b></div><div class="icu-risk-track" role="progressbar" aria-label="${esc(c.risk)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${riskValue.toFixed(1)}"><i data-risk-fill style="width:${riskValue.toFixed(1)}%"></i></div><small>${esc(c.demo)}</small></div><div class="icu-card-footer"><span class="icu-bp-stability" title="${esc(c.bpTip)}"><span>${esc(c.bpIndex)}</span><span class="icu-bp-track"><i data-bp-fill style="width:${bpValue.toFixed(1)}%"></i></span><b data-bp>${number(bed.bp_stability)}/100</b></span><small data-updated>${esc(c.updated)} ${esc(time)}</small></div></button>`}
 function icuMetric(label,value,kind){const icons={beds:'▦',occupied:'▣',stable:'✓',attention:'!',risk:'⌁',live:'◉'},key=kind||"beds";return '<article class="icu-summary-card '+(kind||"")+(state.icu.animateNext?" icu-kpi-enter":"")+'"><span class="icu-metric-icon" aria-hidden="true">'+icons[key]+'</span><span class="icu-metric-label">'+esc(label)+'</span><strong data-kpi="'+key+'">'+esc(String(value))+'</strong><small>'+esc(kind==="live"?(state.icu.paused?icuPausedText():icuText().live):icuText().mode)+'</small></article>'}
-function icuAlertMarkup(alert,isNew=false){const time=new Date(alert.timestamp).toLocaleTimeString(state.language==="ar"?"ar-EG":"en-US");return '<article class="icu-alert '+esc(alert.severity)+(isNew?" is-new":"")+'"><i></i><div><span class="icu-alert-meta"><b>'+esc(alert.id)+'</b><em>'+esc(alert.severity)+'</em></span><strong>'+esc(alert.message)+'</strong><small>'+time+'</small></div></article>'}
-function icuMarkup(){const c=icuText(),s=state.icu.snapshot;if(!s)return '<section class="icu-loading"><span class="spinner"></span><p>'+esc(state.icu.error||c.waiting)+'</p><button class="primary-btn" data-icu-action="retry">'+esc(c.retry)+'</button></section>';const alerts=state.icu.alerts.slice(-6).reverse(),updated=s.beds.length?new Date(s.beds[0].updated_at).toLocaleTimeString(state.language==="ar"?"ar-EG":"en-US"):"—";return '<section class="icu-page"><header class="icu-command-header"><div class="icu-command-copy"><span class="icu-mode-pill"><i></i>'+esc(c.mode)+'</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.sub)+'</p><div class="icu-header-live"><span class="icu-live-indicator '+(state.icu.paused?"paused":"")+'">'+(state.icu.paused?esc(icuPausedText()):esc(c.live))+'</span><span>'+esc(c.updated)+' · <b data-icu-updated>'+esc(updated)+'</b></span><span class="icu-header-model">'+esc(s.model||c.unavailable)+'</span></div></div><div class="icu-controls"><div class="icu-bed-switch"><button data-icu-count="6" class="'+(s.count===6?"active":"")+'">'+esc(c.bed6)+'</button><button data-icu-count="12" class="'+(s.count===12?"active":"")+'">'+esc(c.bed12)+'</button></div><button class="icu-pause" data-icu-action="toggle"><span aria-hidden="true">'+(state.icu.paused?"▶":"Ⅱ")+'</span>'+esc(state.icu.paused?c.resume:c.pause)+'</button></div></header><div class="icu-summary-grid">'+icuMetric(c.totalBeds,s.count,"beds")+icuMetric(c.occupied,s.occupied,"occupied")+icuMetric(c.stablePatients,s.stable,"stable")+icuMetric(c.needsAttention,s.attention,"attention")+icuMetric(c.highRisk,s.high_risk,"risk")+icuMetric(c.monitoring,state.icu.paused?icuPausedText():c.live,"live")+'</div><div class="icu-disclaimer"><strong>ⓘ '+esc(c.mode)+'</strong><span>'+esc(c.notice)+'</span></div>'+(state.icu.error?'<p class="icu-inline-error" role="status">'+esc(state.icu.error)+'</p>':"")+'<div class="icu-main-grid"><section class="icu-ward"><div class="icu-section-head"><div><span class="icu-section-kicker">WARD OVERVIEW</span><h2>'+esc(c.telemetry)+'</h2><small>'+esc(c.clickBed)+'</small></div><span class="icu-live-indicator '+(state.icu.paused?"paused":"")+'">'+(state.icu.paused?esc(icuPausedText()):esc(c.live)+" · 4s")+'</span></div><div class="icu-bed-grid">'+s.beds.map(icuBedMarkup).join("")+'</div></section><aside class="icu-alert-panel"><div class="icu-alert-heading"><span class="icu-alert-glyph">⌁</span><div><span class="icu-section-kicker">WARD ACTIVITY</span><h2>'+esc(c.alertTitle)+'</h2></div></div><p>'+esc(c.alertDescription)+'</p><div class="icu-alert-list">'+(alerts.length?alerts.map(a=>icuAlertMarkup(a,state.icu.newAlertKeys.includes(a.timestamp+"|"+a.id+"|"+a.message))).join(""):'<div class="icu-empty-alert">'+esc(c.noAlerts)+'</div>')+'</div><div class="icu-method-note"><strong>'+esc(c.bpIndex)+' ⓘ</strong><span title="'+esc(c.bpTip)+'">'+esc(c.bpTip)+'</span></div><div class="icu-method-note"><strong>'+esc(c.risk)+' ⓘ</strong><span>'+esc(c.riskBand)+'</span></div></aside></div><div class="icu-details-slot">'+icuDetailsMarkup(state.icu.selected)+'</div></section>'}
+function icuAlertMarkup(alert,isNew=false){return window.ICUAlertLog.card(alert)}
+function icuMarkup(){const c=icuText(),s=state.icu.snapshot;if(!s)return '<section class="icu-loading"><span class="spinner"></span><p>'+esc(state.icu.error||c.waiting)+'</p><button class="primary-btn" data-icu-action="retry">'+esc(c.retry)+'</button></section>';const alerts=state.icu.alerts.slice(-6).reverse(),updated=s.beds.length?new Date(s.beds[0].updated_at).toLocaleTimeString(state.language==="ar"?"ar-EG":"en-US"):"—";return '<section class="icu-page"><header class="icu-command-header"><div class="icu-command-copy"><span class="icu-mode-pill"><i></i>'+esc(c.mode)+'</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.sub)+'</p><div class="icu-header-live"><span class="icu-live-indicator '+(state.icu.paused?"paused":"")+'">'+(state.icu.paused?esc(icuPausedText()):esc(c.live))+'</span><span>'+esc(c.updated)+' · <b data-icu-updated>'+esc(updated)+'</b></span><span class="icu-header-model">'+esc(s.model||c.unavailable)+'</span></div></div><div class="icu-controls"><div class="icu-bed-switch"><button data-icu-count="6" class="'+(s.count===6?"active":"")+'">'+esc(c.bed6)+'</button><button data-icu-count="12" class="'+(s.count===12?"active":"")+'">'+esc(c.bed12)+'</button></div><button class="icu-pause" data-icu-action="toggle"><span aria-hidden="true">'+(state.icu.paused?"▶":"Ⅱ")+'</span>'+esc(state.icu.paused?c.resume:c.pause)+'</button></div></header><div class="icu-summary-grid">'+icuMetric(c.totalBeds,s.count,"beds")+icuMetric(c.occupied,s.occupied,"occupied")+icuMetric(c.stablePatients,s.stable,"stable")+icuMetric(c.needsAttention,s.attention,"attention")+icuMetric(c.highRisk,s.high_risk,"risk")+icuMetric(c.monitoring,state.icu.paused?icuPausedText():c.live,"live")+'</div><div class="icu-disclaimer"><strong>ⓘ '+esc(c.mode)+'</strong><span>'+esc(c.notice)+'</span></div>'+(state.icu.error?'<p class="icu-inline-error" role="status">'+esc(state.icu.error)+'</p>':"")+'<div class="icu-main-grid"><section class="icu-ward"><div class="icu-section-head"><div><span class="icu-section-kicker">WARD OVERVIEW</span><h2>'+esc(c.telemetry)+'</h2><small>'+esc(c.clickBed)+'</small></div><span class="icu-live-indicator '+(state.icu.paused?"paused":"")+'">'+(state.icu.paused?esc(icuPausedText()):esc(c.live)+" · 4s")+'</span></div><div class="icu-bed-grid">'+s.beds.map(icuBedMarkup).join("")+'</div></section><aside class="icu-alert-panel"><div class="icu-alert-heading"><span class="icu-alert-glyph">⌁</span><div><span class="icu-section-kicker">WARD ACTIVITY</span><h2>'+esc(c.alertTitle)+'</h2></div></div><p>'+esc(c.alertDescription)+'</p><div class="icu-alert-list">'+(alerts.length?alerts.map(a=>icuAlertMarkup(a,state.icu.newAlertKeys.includes(a.timestamp+"|"+a.id+"|"+a.message))).join(""):'<div class="icu-empty-alert">'+esc(c.noAlerts)+'</div>')+'</div><button type="button" class="icu-log-open" data-log-open>'+esc(window.ICUAlertLog.openLabel())+'</button><div class="icu-method-note"><strong>'+esc(c.bpIndex)+' ⓘ</strong><span title="'+esc(c.bpTip)+'">'+esc(c.bpTip)+'</span></div><div class="icu-method-note"><strong>'+esc(c.risk)+' ⓘ</strong><span>'+esc(c.riskBand)+'</span></div></aside></div><div class="icu-details-slot">'+icuDetailsMarkup(state.icu.selected)+'</div></section>'}
 function icuDetailsMarkup(bed){if(!bed)return "";const c=icuText(),lines=[["HR",c.hr,"bpm","#4b72e8"],["O2Sat",c.o2,"%","#0e9992"],["Resp",c.resp,"/min","#8b6fe8"]];let charts="";for(const [key,label,unit,color] of lines){const vals=bed.history.map(p=>Number(p[key])),min=Math.min(...vals),span=Math.max(...vals)-min||1,points=vals.map((v,i)=>(i*100/(vals.length-1||1))+","+(32-(v-min)/span*25)).join(" ");charts+='<div class="icu-history-line"><span>'+esc(label)+' · '+number(bed.vitals[key])+' '+unit+'</span><svg viewBox="0 0 100 36"><polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="2.5"/></svg></div>'}return '<div class="icu-modal-backdrop" data-icu-close="backdrop"><section class="icu-detail-modal" role="dialog" aria-modal="true" aria-label="'+esc(c.detailTitle)+'"><button class="icu-close" data-icu-close="button" aria-label="'+esc(c.close||"Close")+'">×</button><span class="eyebrow">'+esc(c.mode)+'</span><h2>'+esc(bed.id)+' · '+esc(c.detailTitle)+'</h2><p>'+esc(c.status[bed.status]||c.watch)+' · '+esc(c.synthetic)+'</p><div class="icu-detail-grid"><article>'+esc(c.hr)+'<strong>'+number(bed.vitals.HR)+' bpm</strong></article><article>'+esc(c.o2)+'<strong>'+number(bed.vitals.O2Sat)+'%</strong></article><article>'+esc(c.resp)+'<strong>'+number(bed.vitals.Resp)+'/min</strong></article><article>'+esc(c.bp)+'<strong>'+number(bed.vitals.SBP)+' / '+number(bed.vitals.DBP)+'</strong></article><article>'+esc(c.bpIndex)+'<strong>'+number(bed.bp_stability)+'/100</strong></article><article>'+esc(c.risk)+'<strong>'+(bed.risk==null?esc(c.unknownModel):percent(bed.risk,1))+'</strong></article></div><h3>'+esc(c.historyTitle)+'</h3>'+charts+'<p>'+esc(c.notice)+'</p></section></div>'}
 function paintICU(){if(state.page==="icu"){app.innerHTML=icuMarkup();app.querySelectorAll(".icu-bed-card.icu-enter").forEach(card=>{card.addEventListener("animationend",event=>{if(event.animationName==="icuCardIn")card.classList.remove("icu-enter")},{once:true});setTimeout(()=>card.classList.remove("icu-enter"),Math.min(Number.parseFloat(card.style.getPropertyValue("--bed-delay"))||0,420)+430)});if(state.icu.snapshot)state.icu.animateNext=false}}
 function pulseUpdated(node){node.classList.remove("icu-value-updated");void node.offsetWidth;node.classList.add("icu-value-updated");clearTimeout(node._icuPulseTimer);node._icuPulseTimer=setTimeout(()=>node.classList.remove("icu-value-updated"),900)}
 function updateReading(node,value){if(!node)return;const text=String(value);if(node.firstChild?.textContent.trim()!==text){if(node.firstChild)node.firstChild.textContent=text+(node.querySelector("em")?" ":"");else node.textContent=text;pulseUpdated(node)}}
 function updateICUPage(){const q=state.icu,d=q.snapshot;if(state.page!=="icu"||!d||!app.querySelector(".icu-page")){paintICU();return}const c=icuText(),locale=state.language==="ar"?"ar-EG":"en-US",time=d.beds.length?new Date(d.beds[0].updated_at).toLocaleTimeString(locale):"—",setKpi=(key,value)=>{const node=app.querySelector('[data-kpi="'+key+'"]');if(node&&node.textContent!==String(value)){node.textContent=String(value);pulseUpdated(node)}};setKpi("beds",d.count);setKpi("occupied",d.occupied);setKpi("stable",d.stable);setKpi("attention",d.attention);setKpi("risk",d.high_risk);setKpi("live",q.paused?icuPausedText():c.live);const liveLabels=app.querySelectorAll(".icu-live-indicator");liveLabels.forEach(node=>{node.classList.toggle("paused",q.paused);node.innerHTML=q.paused?esc(icuPausedText()):esc(c.live)+(node.closest(".icu-section-head")?" · 4s":"")});const pause=app.querySelector("[data-icu-action='toggle']");if(pause)pause.innerHTML='<span aria-hidden="true">'+(q.paused?"▶":"Ⅱ")+'</span>'+esc(q.paused?c.resume:c.pause);app.querySelectorAll("[data-icu-count]").forEach(node=>node.classList.toggle("active",Number(node.dataset.icuCount)===d.count));const stamp=app.querySelector("[data-icu-updated]");if(stamp)stamp.textContent=time;const errorNode=app.querySelector(".icu-inline-error");if(q.error&&!errorNode){const p=document.createElement("p");p.className="icu-inline-error";p.setAttribute("role","status");p.textContent=q.error;app.querySelector(".icu-disclaimer")?.after(p)}else if(!q.error)errorNode?.remove();d.beds.forEach(bed=>{const card=app.querySelector('[data-icu-open="'+CSS.escape(bed.id)+'"]');if(!card)return;const oldStatus=card.dataset.status;if(oldStatus!==bed.status){card.classList.remove("status-stable","status-watch","status-attention");card.classList.add("status-"+bed.status);card.dataset.status=bed.status;const label=card.querySelector("[data-status-label]");if(label)label.textContent=c[bed.status]||c.watch;card.classList.add("icu-status-changed");clearTimeout(card._icuStatusTimer);card._icuStatusTimer=setTimeout(()=>card.classList.remove("icu-status-changed"),1100)}const values={HR:number(bed.vitals.HR),O2Sat:number(bed.vitals.O2Sat),Resp:number(bed.vitals.Resp),BP:number(bed.vitals.SBP)+" / "+number(bed.vitals.DBP)};Object.entries(values).forEach(([key,value])=>updateReading(card.querySelector('[data-vital="'+key+'"]'),value));const risk=card.querySelector("[data-risk]"),riskText=bed.risk==null?c.unknownModel:percent(bed.risk,1);if(risk&&risk.textContent!==riskText){risk.textContent=riskText;pulseUpdated(risk)}const riskRow=card.querySelector(".icu-risk");riskRow?.classList.remove("low","watch","high","unavailable");riskRow?.classList.add(bed.risk_category);const riskFill=riskRow?.querySelector("[data-risk-fill]"),riskPct=bed.risk==null?0:Math.min(100,Math.max(0,bed.risk*100));if(riskFill){riskFill.style.width=riskPct.toFixed(1)+"%";riskFill.parentElement.setAttribute("aria-valuenow",riskPct.toFixed(1))}const bp=card.querySelector("[data-bp]"),bpText=number(bed.bp_stability)+"/100";if(bp&&bp.textContent!==bpText){bp.textContent=bpText;pulseUpdated(bp)}const bpFill=card.querySelector("[data-bp-fill]");if(bpFill)bpFill.style.width=Math.min(100,Math.max(0,bed.bp_stability)).toFixed(1)+"%";const updated=card.querySelector("[data-updated]");if(updated)updated.textContent=c.updated+" "+new Date(bed.updated_at).toLocaleTimeString(locale);const fresh=icuSpark(bed).match(/points="([^"]+)/)?.[1],line=card.querySelector("[data-spark]");if(line&&fresh&&line.getAttribute("points")!==fresh){const prior=line.cloneNode();prior.removeAttribute("data-spark");prior.classList.add("icu-spark-old");line.parentElement.insertBefore(prior,line);line.setAttribute("points",fresh);line.classList.add("icu-spark-new");setTimeout(()=>{prior.remove();line.classList.remove("icu-spark-new")},560)}});const alertList=app.querySelector(".icu-alert-list");if(alertList){const alerts=q.alerts.slice(-6).reverse();alertList.innerHTML=alerts.length?alerts.map(a=>icuAlertMarkup(a,q.newAlertKeys.includes(a.timestamp+"|"+a.id+"|"+a.message))).join(""):'<div class="icu-empty-alert">'+esc(c.noAlerts)+'</div>';alertList.querySelectorAll(".icu-alert.is-new").forEach(node=>setTimeout(()=>node.classList.remove("is-new"),1000))}const slot=app.querySelector(".icu-details-slot");if(slot&&q.selected)slot.innerHTML=icuDetailsMarkup(q.selected);q.newAlertKeys=[]}
-async function refreshICU(){const q=state.icu;if(state.page!=="icu"||q.loading||q.paused)return;q.loading=true;try{const res=await fetch("/api/icu/snapshot",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({count:q.count,session_id:q.sessionId,tick:q.tick,previous:q.previous})}),d=await res.json();if(!res.ok)throw Error(d.detail||"ICU simulation API unavailable");q.snapshot=d;q.newAlertKeys=d.alerts.map(a=>a.timestamp+"|"+a.id+"|"+a.message);q.previous=d.beds.map(b=>({id:b.id,vitals:b.vitals,risk:b.risk}));q.alerts=[...q.alerts,...d.alerts].slice(-12);q.tick++;if(q.selected)q.selected=d.beds.find(b=>b.id===q.selected.id)||null;q.error=""}catch(error){q.error=error.message}finally{q.loading=false;updateICUPage()}}
+async function refreshICU(){const q=state.icu;if(state.page!=="icu"||q.loading||q.paused)return;q.loading=true;try{const res=await fetch("/api/icu/snapshot",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({count:q.count,session_id:q.sessionId,tick:q.tick,previous:q.previous})}),d=await res.json();if(!res.ok)throw Error(d.detail||"ICU simulation API unavailable");q.snapshot=d;q.alerts=window.ICUAlertLog.ingest(d.beds,q.sessionId,state.language);q.newAlertKeys=[];q.previous=d.beds.map(b=>({id:b.id,vitals:b.vitals,risk:b.risk}));q.tick++;if(q.selected)q.selected=d.beds.find(b=>b.id===q.selected.id)||null;q.error=""}catch(error){q.error=error.message}finally{q.loading=false;updateICUPage()}}
 function startICUTimer(){if(!state.icu.timer&&!state.icu.paused){state.icu.timer=setInterval(refreshICU,4000);if(!state.icu.snapshot)refreshICU()}}
 function stopICUTimer(){if(state.icu.timer){clearInterval(state.icu.timer);state.icu.timer=null}}
 function renderICU(){if(!app.querySelector(".icu-page")){state.icu.animateNext=true;state.icu.newAlertKeys=[]}paintICU();startICUTimer()}
 async function render(){
   setDocumentLanguage();renderNavigation();
-  if(state.page==="icu"){renderICU();if(state.tourActive){state.tourActive=false;renderTour()}return}
+  if(state.page!=="pipeline")window.PipelineReplay.unmount();
+  if(state.page!=="roles")window.RoleViews.unmount();
+  if(state.page==="roles"){stopICUTimer();window.RoleViews.mount(app,state.language,state.icu);if(state.tourActive)renderTour();return}
+  if(state.page==="pipeline"){stopICUTimer();window.PipelineReplay.mount(app,state.language);if(state.tourActive)renderTour();return}
+  if(state.page==="icu"){renderICU();if(state.tourActive)renderTour();return}
   stopICUTimer();
   try{
     if(state.page==="overview")await renderOverview();
@@ -324,7 +447,7 @@ function renderTour(){
   let guide=$("#tour-guide");
   if(!state.tourActive){guide?.remove();return}
   if(!guide){guide=document.createElement("aside");guide.id="tour-guide";guide.className="tour-guide";document.body.append(guide)}
-  const [titleKey,textKey]=TOUR_COPY[state.tourStep],last=state.tourStep===TOUR_PAGES.length-1,progress=((state.tourStep+1)/TOUR_PAGES.length)*100;
+  const [,titleKey,textKey]=TOUR_STEPS[state.tourStep],last=state.tourStep===TOUR_PAGES.length-1,progress=((state.tourStep+1)/TOUR_PAGES.length)*100;
   guide.dir=state.language==="ar"?"rtl":"ltr";
   guide.innerHTML=`<section class="tour-card" role="dialog" aria-modal="false" aria-labelledby="tour-heading" aria-describedby="tour-description"><div class="tour-progress-head"><span>${esc(t("tourStep"))} ${number(state.tourStep+1)} ${esc(t("tourOf"))} ${number(TOUR_PAGES.length)}</span><button class="tour-close" type="button" data-tour-action="close" aria-label="${esc(t("tourClose"))}">×</button></div><div class="tour-progress"><span style="width:${progress}%"></span></div><h2 id="tour-heading">${esc(t(titleKey))}</h2><p id="tour-description">${esc(t(textKey))}</p><div class="tour-controls"><button class="tour-back" type="button" data-tour-action="previous" ${state.tourStep===0?"disabled":""}>${esc(t("tourPrevious"))}</button><button class="tour-next" type="button" data-tour-action="${last?"close":"next"}">${esc(t(last?"tourFinish":"tourNext"))}<span aria-hidden="true">${state.language==="ar"?"←":"→"}</span></button></div></section>`;
 }
@@ -333,7 +456,7 @@ async function moveTour(action){
   if(action==="close"){state.tourActive=false;renderTour();return}
   const next=state.tourStep+(action==="next"?1:-1);
   if(next<0||next>=TOUR_PAGES.length)return;
-  state.tourStep=next;state.page=TOUR_PAGES[next];window.scrollTo({top:0,behavior:"smooth"});await render();$("#tour-guide [data-tour-action='next']")?.focus();
+  state.tourStep=next;state.page=TOUR_PAGES[next];if(state.page==="models")state.modelTab="performance";window.scrollTo({top:0,behavior:"smooth"});await render();$("#tour-guide .tour-next")?.focus();
 }
 function showToast(message){const toast=$("#toast");toast.textContent=message;toast.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),5000)}
 function showError(error){app.innerHTML=`<div class="welcome"><div><div class="eyebrow">NBDA / API</div><h1>${esc(t("apiError"))}</h1><p class="ltr">${esc(error.message||error)}</p></div></div>`;}
@@ -355,5 +478,40 @@ app.addEventListener("click",event=>{const start=event.target.closest("[data-sta
 document.addEventListener("click",event=>{const action=event.target.closest("[data-tour-action]");if(action)moveTour(action.dataset.tourAction).catch(showError)});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&state.tourActive){state.tourActive=false;renderTour()}});
 setDocumentLanguage();
+document.addEventListener("icu-alert-log-changed",event=>{state.icu.alerts=event.detail;updateICUPage()});
 render().catch(showError);
 })();
+
+const homeTiltEnabled=window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+app.addEventListener("pointermove",event=>{
+  const figure=event.target.closest(".home-medical-art");
+  if(!figure||!homeTiltEnabled.matches)return;
+  const image=figure.querySelector(".home-medical-art-inner");
+  const rect=image.getBoundingClientRect();
+  const x=Math.max(-1,Math.min(1,(event.clientX-rect.left-rect.width/2)/(rect.width/2)));
+  const y=Math.max(-1,Math.min(1,(event.clientY-rect.top-rect.height/2)/(rect.height/2)));
+  image.style.setProperty("--tilt-x",`${-y*5}deg`);
+  image.style.setProperty("--tilt-y",`${x*7}deg`);
+});
+app.addEventListener("pointerout",event=>{
+  const figure=event.target.closest(".home-medical-art");
+  if(!figure||(event.relatedTarget instanceof Node&&figure.contains(event.relatedTarget)))return;
+  const image=figure.querySelector(".home-medical-art-inner");
+  image.style.removeProperty("--tilt-x");
+  image.style.removeProperty("--tilt-y");
+});
+app.addEventListener("pointermove",event=>{
+  const art=event.target.closest(".exploration-art");
+  if(!art||!homeTiltEnabled.matches)return;
+  const rect=art.getBoundingClientRect();
+  const x=Math.max(-1,Math.min(1,(event.clientX-rect.left-rect.width/2)/Math.max(1,rect.width/2)));
+  const y=Math.max(-1,Math.min(1,(event.clientY-rect.top-rect.height/2)/Math.max(1,rect.height/2)));
+  art.style.setProperty("--glass-tilt-x",`${-y*5}deg`);
+  art.style.setProperty("--glass-tilt-y",`${x*7}deg`);
+});
+app.addEventListener("pointerout",event=>{
+  const art=event.target.closest(".exploration-art");
+  if(!art||(event.relatedTarget instanceof Node&&art.contains(event.relatedTarget)))return;
+  art.style.removeProperty("--glass-tilt-x");
+  art.style.removeProperty("--glass-tilt-y");
+});

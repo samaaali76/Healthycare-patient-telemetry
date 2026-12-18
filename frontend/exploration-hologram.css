@@ -1,0 +1,44 @@
+.welcome.exploration-hero{
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(16px,2.5vw,38px);
+}
+.exploration-art{width:100%;min-width:0}
+exploration-hologram{
+  display:block;position:relative;width:100%;max-width:660px;aspect-ratio:1090/780;
+  margin-inline:auto;
+}
+exploration-hologram img{
+  display:block;width:100%!important;height:100%;object-fit:contain;
+  animation:none;transform:none;filter:drop-shadow(0 8px 12px #345a9b25);
+}
+exploration-hologram canvas{
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;
+  cursor:grab;touch-action:pan-y;outline-offset:2px;
+}
+exploration-hologram.hologram-ready canvas{opacity:0;pointer-events:none}
+exploration-hologram.hologram-ready img{visibility:visible}
+exploration-hologram canvas:active{cursor:grabbing}
+@media(max-width:700px){
+  .welcome.exploration-hero{grid-template-columns:1fr}
+  exploration-hologram{max-width:460px}
+}
+
+.exploration-art exploration-hologram{
+  max-width:760px;aspect-ratio:1.34;overflow:hidden;
+}
+.exploration-art exploration-hologram::before{
+  content:"";position:absolute;inset:4% 8% 5%;z-index:0;pointer-events:none;
+  border-radius:44%;background:radial-gradient(ellipse,#76cfff32 0%,#8c8efb20 42%,transparent 72%);
+}
+.exploration-art exploration-hologram canvas,.exploration-art exploration-hologram img{
+  z-index:1;
+}
+.exploration-art exploration-hologram canvas{filter:drop-shadow(0 12px 18px #5271bb30)}
+@media(max-width:700px){.exploration-art exploration-hologram{aspect-ratio:1.2}}
+.exploration-art exploration-hologram{aspect-ratio:16/9;max-width:920px;overflow:hidden}
+.exploration-art exploration-hologram img{
+  object-fit:contain!important;filter:contrast(1.08) saturate(1.08) drop-shadow(0 12px 22px #3e5c9a32)!important;
+}
+
+.exploration-art exploration-hologram{max-width:430px;margin-right:0;margin-left:auto;transform:translateX(14px)}
+@media(max-width:700px){.exploration-art exploration-hologram{max-width:min(430px,88vw);transform:none;margin-inline:auto}}
